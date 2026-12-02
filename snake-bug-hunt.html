@@ -179,9 +179,9 @@
 
     function initGame() {
       snake = [
-        { x: 10, y: 10 },
-        { x: 9, y: 10 },
-        { x: 8, y: 10 }
+        { x: 5, y: 10 },
+        { x: 4, y: 10 },
+        { x: 3, y: 10 }
       ];
       dir = { x: 1, y: 0 };
       nextDir = { x: 1, y: 0 };
@@ -190,7 +190,7 @@
       isRunning = true;
       overlay.classList.add("hidden");
       draw();
-      gameLoop = setInterval(step, 140);
+      gameLoop = setInterval(step, 260);
     }
 
     function startGame() {
