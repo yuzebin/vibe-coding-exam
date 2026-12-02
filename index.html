@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Vibe Coding 闯关考核 | AI Vibe Coding Quest</title>
+  <style>
+    :root {
+      --bg: #f6f8fc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --primary-hover: #1d4ed8;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --radius: 18px;
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 64px;
+    }
+
+    /* Language visibility */
+    body[data-lang="zh"] .en { display: none !important; }
+    body[data-lang="en"] .zh { display: none !important; }
+    body[data-lang="bi"] .en-block {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.88em;
+      margin-top: 2px;
+    }
+    body[data-lang="en"] .en-block {
+      display: block;
+      color: var(--text);
+    }
+
+    /* Examiner visibility */
+    body:not(.examiner-on) .examiner-only { display: none !important; }
+
+    /* Sticky Top Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 20px;
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      color: #fff; display: grid; place-items: center; font-size: 20px;
+    }
+    .brand-title { font-size: 16px; font-weight: 800; line-height: 1.2; }
+    .brand-sub { font-size: 12px; color: var(--text-muted); }
+
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .pill-group {
+      display: inline-flex; background: var(--surface-soft);
+      border: 1px solid var(--border); border-radius: 10px; padding: 3px;
+    }
+    .pill-btn {
+      border: none; background: transparent; color: var(--text-muted);
+      padding: 5px 10px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .pill-btn.active { background: var(--surface); color: var(--primary); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+
+    .timer-box {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 10px; padding: 4px 10px; font-variant-numeric: tabular-nums;
+    }
+    .timer-display { font-weight: 800; font-size: 14px; min-width: 48px; text-align: center; }
+    .timer-display.urgent { color: var(--danger); }
+    .icon-btn {
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); border-radius: 6px; padding: 2px 7px; font-size: 12px; cursor: pointer;
+    }
+
+    .examiner-toggle {
+      display: inline-flex; align-items: center; gap: 6px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); padding: 6px 12px; border-radius: 10px;
+      font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    body.examiner-on .examiner-toggle { background: #0f172a; color: #fff; border-color: #0f172a; }
+
+    .score-chip {
+      background: var(--success-soft); color: var(--success);
+      border: 1px solid #a7f3d0; padding: 5px 10px; border-radius: 10px;
+      font-size: 13px; font-weight: 800;
+    }
+
+    .container { max-width: 980px; margin: 20px auto 0; padding: 0 20px; }
+
+    /* Hero Banner with Illustration */
+    .hero-banner {
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+      border: 1px solid #dbeafe;
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .meta-fields { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 10px; }
+    .meta-field { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--text-muted); }
+    .meta-field input {
+      border: 1px solid #cbd5e1; border-radius: 9px; padding: 6px 10px;
+      font-size: 14px; background: #fff; width: 150px;
+    }
+    .meta-field input:focus { outline: none; border-color: var(--primary); }
+
+    /* Stage Stepper */
+    .stepper {
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 20px;
+    }
+    @media (max-width: 760px) { .stepper { grid-template-columns: repeat(2, 1fr); } }
+    .step-tab {
+      background: var(--surface); border: 2px solid var(--border);
+      border-radius: 14px; padding: 10px 12px; text-align: left; cursor: pointer;
+      transition: all 0.15s ease; display: flex; align-items: center; gap: 10px;
+    }
+    .step-tab:hover { border-color: #93c5fd; transform: translateY(-1px); }
+    .step-tab.active {
+      border-color: var(--primary); background: var(--primary-soft);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.12);
+    }
+    .step-emoji { font-size: 24px; line-height: 1; }
+    .step-name { font-size: 13px; font-weight: 800; color: var(--text); }
+    .step-meta { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+
+    /* Stage Panel */
+    .stage-panel { display: none; }
+    .stage-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .stage-header {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px 22px; margin-bottom: 16px;
+      box-shadow: var(--shadow); display: flex; flex-wrap: wrap;
+      justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .stage-badge {
+      display: inline-block; background: var(--primary-soft); color: var(--primary);
+      font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px;
+    }
+    .stage-title { font-size: 20px; font-weight: 800; }
+    .stage-goal { color: var(--text-muted); font-size: 13.5px; margin-top: 4px; }
+
+    /* Task Card */
+    .task-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px 22px; margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .task-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: flex-start; gap: 10px; margin-bottom: 12px;
+    }
+    .task-title { font-size: 16px; font-weight: 800; }
+    .pts-tag {
+      background: #e0e7ff; color: #3730a3;
+      font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 999px; white-space: nowrap;
+    }
+
+    /* Visual Scene Illustration Container */
+    .scene-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 10px;
+      margin: 10px 0 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+    .scene-box svg {
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      display: block;
+    }
+
+    /* MCQ Choices — 2x2 Grid on desktop for lower visual density! */
+    .mcq-options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 680px) { .mcq-options { grid-template-columns: 1fr; } }
+
+    .mcq-option {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 12px 13px; border: 2px solid var(--border);
+      border-radius: 14px; background: var(--bg);
+      cursor: pointer; transition: all 0.15s ease; text-align: left; font-size: 13.5px;
+    }
+    .mcq-option:hover { border-color: #93c5fd; background: #fff; transform: translateY(-1px); }
+    .mcq-option.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .mcq-letter {
+      width: 28px; height: 28px; border-radius: 9px;
+      background: var(--surface); border: 1px solid var(--border);
+      display: grid; place-items: center; font-weight: 800; font-size: 13px;
+      color: var(--text-muted); flex-shrink: 0;
+    }
+    .mcq-option.selected .mcq-letter { background: var(--primary); border-color: var(--primary); color: #fff; }
+    body.examiner-on .mcq-option.is-correct { border-color: var(--success); background: var(--success-soft); }
+    body.examiner-on .mcq-option.is-correct .mcq-letter { background: var(--success); border-color: var(--success); color: #fff; }
+    body.examiner-on .mcq-option.selected.is-wrong { border-color: var(--danger); background: var(--danger-soft); }
+    body.examiner-on .mcq-option.selected.is-wrong .mcq-letter { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+    .mcq-explain {
+      margin-top: 10px; padding: 10px 14px; border-radius: 10px;
+      background: var(--success-soft); border: 1px solid #a7f3d0;
+      font-size: 13px; color: #065f46;
+    }
+
+    .mcq-progress-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 16px; margin-bottom: 16px;
+      font-size: 13.5px; font-weight: 700;
+    }
+    .mini-dots { display: flex; gap: 5px; }
+    .mini-dot {
+      width: 10px; height: 10px; border-radius: 50%; background: #e2e8f0;
+    }
+    .mini-dot.done { background: var(--primary); }
+
+    .quote-box {
+      background: var(--danger-soft); border-left: 4px solid var(--danger);
+      border-radius: 10px; padding: 10px 14px; margin: 10px 0;
+      font-weight: 700; color: #7f1d1d; font-size: 14px;
+    }
+
+    .example-box {
+      background: var(--amber-soft); border: 1px solid var(--amber-border);
+      border-radius: 12px; padding: 10px 14px; margin: 10px 0; font-size: 13.5px;
+    }
+    .example-title { font-weight: 800; color: #92400e; margin-bottom: 2px; }
+
+    textarea {
+      width: 100%; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 12px; font-family: inherit; font-size: 14px;
+      background: var(--bg); resize: vertical; margin-top: 8px;
+    }
+    textarea:focus { outline: none; border-color: var(--primary); background: #fff; }
+
+    /* Option Cards (Part 2) */
+    .option-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 16px; }
+    @media (max-width: 720px) { .option-grid { grid-template-columns: 1fr; } }
+    .option-card {
+      background: var(--surface); border: 2px solid var(--border);
+      border-radius: var(--radius); padding: 18px; cursor: pointer;
+      transition: all 0.15s ease; position: relative;
+    }
+    .option-card:hover { border-color: #93c5fd; }
+    .option-card.selected {
+      border-color: var(--primary); background: #fafcff;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.1);
+    }
+    .option-check {
+      position: absolute; top: 14px; right: 14px; font-size: 12px; font-weight: 800;
+      padding: 3px 10px; border-radius: 999px; background: var(--surface-soft); color: var(--text-muted);
+    }
+    .option-card.selected .option-check { background: var(--primary); color: #fff; }
+
+    .checklist { list-style: none; margin-top: 10px; display: flex; flex-direction: column; gap: 7px; }
+    .checklist li label {
+      display: flex; align-items: flex-start; gap: 9px; padding: 8px 10px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      cursor: pointer; font-size: 13.5px;
+    }
+    .checklist input[type="checkbox"] { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--success); flex-shrink: 0; }
+
+    .ticket-locked {
+      text-align: center; padding: 20px; background: var(--surface-soft);
+      border: 2px dashed #cbd5e1; border-radius: 12px;
+    }
+    .ticket-body.hidden { display: none; }
+
+    .score-bar {
+      margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 10px; background: #f8fafc;
+      padding: 10px 14px; border-radius: 10px; border: 1px solid #cbd5e1;
+    }
+    .score-bar-label { font-size: 13px; font-weight: 700; color: #1e293b; }
+    .score-input-wrap { display: flex; align-items: center; gap: 6px; font-weight: 700; }
+    .score-input {
+      width: 64px; padding: 5px 8px; border: 1px solid #94a3b8; border-radius: 8px;
+      font-size: 15px; font-weight: 800; text-align: center; color: var(--primary); background: #fff;
+    }
+    .quick-score-btn {
+      border: 1px solid #cbd5e1; background: #fff; color: #334155;
+      border-radius: 7px; padding: 4px 8px; font-size: 12px; font-weight: 700;
+      cursor: pointer; transition: all 0.12s ease;
+    }
+    .quick-score-btn:hover { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
+    .teacher-summary-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 10px;
+    }
+    @media (max-width: 720px) { .teacher-summary-grid { grid-template-columns: 1fr; } }
+    .teacher-summary-item {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 12px 14px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px; border: none;
+      border-radius: 12px; padding: 10px 18px; font-size: 14px; font-weight: 800;
+      cursor: pointer; text-decoration: none; transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #047857; }
+    .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: var(--surface-soft); }
+    .btn-danger-outline { background: var(--surface); color: var(--danger); border: 1px solid #fecaca; }
+
+    .stage-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; gap: 12px; }
+
+    .answer-key {
+      background: #0f172a; color: #e2e8f0; border-radius: var(--radius); padding: 18px 20px; margin-top: 14px;
+    }
+    .answer-key h3 { color: #38bdf8; margin-bottom: 8px; font-size: 15px; }
+    .answer-key code {
+      background: #1e293b; color: #4ade80; padding: 2px 6px; border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px;
+    }
+    .answer-key pre {
+      background: #020617; padding: 12px; border-radius: 10px; overflow-x: auto;
+      font-size: 12px; line-height: 1.5; color: #cbd5e1; margin-top: 8px;
+    }
+
+    /* Report Card */
+    .report-hero {
+      background: linear-gradient(135deg, #1d4ed8, #0ea5e9);
+      color: #fff; border-radius: var(--radius); padding: 26px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 20px; margin-bottom: 18px;
+    }
+    .report-score-big { font-size: 52px; font-weight: 800; line-height: 1; }
+    .report-score-big span { font-size: 20px; opacity: 0.8; }
+    .level-pill {
+      display: inline-block; background: rgba(255,255,255,0.22);
+      border: 1px solid rgba(255,255,255,0.38); padding: 5px 14px;
+      border-radius: 999px; font-weight: 800; font-size: 14px; margin-bottom: 8px;
+    }
+
+    .bar-row { margin-bottom: 14px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 5px; }
+    .bar-track { height: 12px; background: var(--surface-soft); border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, #2563eb, #38bdf8); border-radius: 999px; transition: width 0.3s ease; }
+
+    .rubric-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+    .rubric-table th, .rubric-table td { border: 1px solid var(--border); padding: 9px 11px; text-align: left; vertical-align: top; }
+    .rubric-table th { background: var(--surface-soft); }
+    .rubric-table tr.current-level { background: var(--primary-soft); font-weight: 700; }
+
+    @media print {
+      .topbar, .stepper, .stage-footer, .no-print { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .stage-panel { display: block !important; page-break-inside: avoid; }
+      .task-card, .stage-header { box-shadow: none; }
+    }
+  </style>
+</head>
+<body data-lang="bi">
+
+  <!-- Sticky Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">🚀</div>
+        <div>
+          <div class="brand-title">
+            <span class="zh">AI Vibe Coding 闯关考核</span>
+            <span class="en">AI Vibe Coding Quest</span>
+          </div>
+          <div class="brand-sub">
+            <span class="zh">图文闯关 · 50分选择题 + 50分实战</span>
+            <span class="en">Visual Quest · 50% Quiz + 50% Build</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="pill-group" role="group" aria-label="Language">
+          <button class="pill-btn active" data-set-lang="bi">双语</button>
+          <button class="pill-btn" data-set-lang="zh">中文</button>
+          <button class="pill-btn" data-set-lang="en">EN</button>
+        </div>
+
+        <div class="timer-box">
+          <span>⏱️</span>
+          <span id="timerDisplay" class="timer-display">60:00</span>
+          <button id="timerToggleBtn" class="icon-btn">▶</button>
+          <button id="timerResetBtn" class="icon-btn">↺</button>
+        </div>
+
+        <button id="examinerToggleBtn" class="examiner-toggle">
+          <span>🎓</span>
+          <span class="zh">考官模式</span>
+          <span class="en">Examiner</span>
+        </button>
+
+        <div class="score-chip">
+          <span class="zh">总分 </span><span id="liveScore">0</span> / 100
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Illustrated Hero & Student Info -->
+    <section class="hero-banner">
+      <div>
+        <h1 style="font-size: 20px; font-weight: 800; color: #1e3a8a;">
+          👋 <span class="zh">欢迎来到 AI 小工程师闯关赛！</span>
+          <span class="en en-block">Welcome to the Junior AI Builder Quest!</span>
+        </h1>
+        <div class="meta-fields">
+          <label class="meta-field">
+            <span><span class="zh">选手姓名</span><span class="en">Name</span>:</span>
+            <input id="studentName" type="text" placeholder="输入名字 / Name" data-save="studentName" />
+          </label>
+          <label class="meta-field">
+            <span><span class="zh">日期</span><span class="en">Date</span>:</span>
+            <input id="examDate" type="date" data-save="examDate" />
+          </label>
+        </div>
+      </div>
+      <!-- Hero SVG: Kid + Friendly AI Robot Buddy -->
+      <svg width="170" height="86" viewBox="0 0 170 86" fill="none" aria-hidden="true">
+        <rect x="4" y="6" width="162" height="74" rx="16" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+        <!-- Robot Buddy -->
+        <rect x="20" y="24" width="38" height="34" rx="10" fill="#2563eb"/>
+        <line x1="39" y1="14" x2="39" y2="24" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="39" cy="12" r="4" fill="#38bdf8"/>
+        <circle cx="31" cy="39" r="4" fill="#ffffff"/>
+        <circle cx="47" cy="39" r="4" fill="#ffffff"/>
+        <path d="M32 49 Q39 54 46 49" stroke="#93c5fd" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        <!-- Sparkle Link -->
+        <path d="M64 42 L84 42" stroke="#10b981" stroke-width="3" stroke-dasharray="4 4"/>
+        <text x="74" y="34" text-anchor="middle" font-size="14">⚡</text>
+        <!-- Mini Laptop App -->
+        <rect x="92" y="20" width="60" height="40" rx="8" fill="#0f172a"/>
+        <rect x="98" y="26" width="22" height="10" rx="3" fill="#38bdf8"/>
+        <rect x="124" y="26" width="22" height="10" rx="3" fill="#4ade80"/>
+        <rect x="98" y="40" width="48" height="6" rx="3" fill="#334155"/>
+        <rect x="98" y="50" width="30" height="5" rx="2.5" fill="#facc15"/>
+        <rect x="86" y="62" width="72" height="6" rx="3" fill="#94a3b8"/>
+      </svg>
+    </section>
+
+    <!-- Stage Stepper -->
+    <nav class="stepper" aria-label="Exam Stages">
+      <button class="step-tab active" data-stage="1">
+        <span class="step-emoji">🧠</span>
+        <div>
+          <div class="step-name"><span class="zh">第1关 选择题</span><span class="en">Part 1 Quiz</span></div>
+          <div class="step-meta">10题 · 50分</div>
+        </div>
+      </button>
+      <button class="step-tab" data-stage="2">
+        <span class="step-emoji">🛠️</span>
+        <div>
+          <div class="step-name"><span class="zh">第2关 造作品</span><span class="en">Part 2 Build</span></div>
+          <div class="step-meta">20分 · 20m</div>
+        </div>
+      </button>
+      <button class="step-tab" data-stage="3">
+        <span class="step-emoji">🎫</span>
+        <div>
+          <div class="step-name"><span class="zh">第3关 改需求</span><span class="en">Part 3 Edit</span></div>
+          <div class="step-meta">15分 · 15m</div>
+        </div>
+      </button>
+      <button class="step-tab" data-stage="4">
+        <span class="step-emoji">🐞</span>
+        <div>
+          <div class="step-name"><span class="zh">第4关 修Bug</span><span class="en">Part 4 Debug</span></div>
+          <div class="step-meta">15分 · 10m</div>
+        </div>
+      </button>
+      <button class="step-tab" data-stage="5">
+        <span class="step-emoji">🏆</span>
+        <div>
+          <div class="step-name"><span class="zh">成绩单</span><span class="en">Report</span></div>
+          <div class="step-meta">100分总评</div>
+        </div>
+      </button>
+    </nav>
+
+    <!-- ==================== PART 1: 10 VISUAL MCQs (50 pts) ==================== -->
+    <section id="stage-1" class="stage-panel active">
+      <div class="stage-header">
+        <div>
+          <span class="stage-badge">Part 1 · 15 min · 50 pts</span>
+          <h2 class="stage-title">
+            <span class="zh">第一关：看图选一选（10 题 × 5 分）</span>
+            <span class="en en-block">Part 1: Visual Quiz (10 × 5 pts)</span>
+          </h2>
+          <p class="stage-goal">
+            <span class="zh">看懂每道题的小插图，点出最聪明的做法！无需打字，系统自动判分。</span>
+            <span class="en en-block">Look at each picture and tap the smartest choice—auto-graded!</span>
+          </p>
+        </div>
+        <button class="btn btn-outline no-print" onclick="setTimerMinutes(15)">⏱️ 15m</button>
+      </div>
+
+      <div class="mcq-progress-bar">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span><span class="zh">答题进度</span><span class="en">Progress</span>: <strong id="mcqAnsweredCount" style="color:var(--primary)">0 / 10</strong></span>
+          <div id="mcqDots" class="mini-dots"></div>
+        </div>
+        <div class="examiner-only" style="color: var(--success);">
+          <span class="zh">自动得分：</span><span class="en">Score: </span>
+          <strong id="mcqScoreBadge">0 / 50</strong>
+        </div>
+      </div>
+
+      <div id="mcqContainer"></div>
+
+      <div class="stage-footer">
+        <div></div>
+        <button class="btn btn-primary" onclick="goStage(2)">
+          <span class="zh">下一关：动手造作品 →</span>
+          <span class="en">Next: Part 2 Build →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== PART 2: 0-TO-1 BUILD (20 pts) ==================== -->
+    <section id="stage-2" class="stage-panel">
+      <div class="stage-header">
+        <div>
+          <span class="stage-badge">Part 2 · 20 min · 20 pts</span>
+          <h2 class="stage-title">
+            <span class="zh">第二关：从 0 到 1 造作品（二选一）</span>
+            <span class="en en-block">Part 2: 0-to-1 Timed Build (Pick One)</span>
+          </h2>
+          <p class="stage-goal">
+            <span class="zh">用你常用的 AI 编程工具，20 分钟内做出一个能玩、不报错的小作品，做完一项打一个勾！</span>
+            <span class="en en-block">Use your AI tool to build a working app in 20 minutes. Check off each goal!</span>
+          </p>
+        </div>
+        <button class="btn btn-outline no-print" onclick="setTimerMinutes(20)">⏱️ 20m</button>
+      </div>
+
+      <div class="option-grid">
+        <!-- Option A with SVG Mockup -->
+        <div id="optA" class="option-card selected" onclick="selectOption('A')">
+          <span class="option-check" id="optABadge">✓ 已选</span>
+          <h3 style="font-size: 16.5px; margin-bottom: 8px;">
+            🎮 <span class="zh">选题 A：《反应力大挑战》</span>
+            <span class="en en-block">Option A: Reaction Speed Challenge</span>
+          </h3>
+          <div class="scene-box" style="margin: 8px 0;">
+            <svg viewBox="0 0 320 120" fill="none">
+              <rect width="320" height="120" rx="12" fill="#0f172a"/>
+              <rect x="14" y="10" width="76" height="20" rx="6" fill="#1e293b"/>
+              <text x="52" y="24" text-anchor="middle" fill="#4ade80" font-size="11" font-weight="bold">Score: 12</text>
+              <rect x="220" y="10" width="86" height="20" rx="6" fill="#1e293b"/>
+              <text x="263" y="24" text-anchor="middle" fill="#facc15" font-size="11" font-weight="bold">Best: 18 🏆</text>
+              <!-- 3 holes / targets -->
+              <circle cx="70" cy="76" r="28" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+              <circle cx="70" cy="76" r="20" fill="#22c55e"/>
+              <text x="70" y="81" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">⚡点我!</text>
+              <circle cx="160" cy="76" r="28" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+              <circle cx="160" cy="76" r="20" fill="#ef4444"/>
+              <text x="160" y="82" text-anchor="middle" fill="#fff" font-size="18">💣</text>
+              <circle cx="250" cy="76" r="28" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+              <text x="250" y="80" text-anchor="middle" fill="#64748b" font-size="11">0.28s!</text>
+            </svg>
+          </div>
+          <ul class="checklist" onclick="event.stopPropagation()">
+            <li><label><input type="checkbox" data-save="s2_a1" /><span><span class="zh">开始 / 游戏中 / 结算 3 个界面</span><span class="en en-block">Start, Play & Results screens</span></span></label></li>
+            <li><label><input type="checkbox" data-save="s2_a2" /><span><span class="zh">随机出目标，点中加分或显示毫秒</span><span class="en en-block">Random target + score / ms time</span></span></label></li>
+            <li><label><input type="checkbox" data-save="s2_a3" /><span><span class="zh">有炸弹/红灯干扰，点错扣分或结束</span><span class="en en-block">Bomb distractor deducts or ends</span></span></label></li>
+            <li><label><input type="checkbox" data-save="s2_a4" /><span><span class="zh">记录最高分（刷新不丢加分）</span><span class="en en-block">Tracks high score</span></span></label></li>
+          </ul>
+        </div>
+
+        <!-- Option B with SVG Spinner Mockup -->
+        <div id="optB" class="option-card" onclick="selectOption('B')">
+          <span class="option-check" id="optBBadge">选择</span>
+          <h3 style="font-size: 16.5px; margin-bottom: 8px;">
+            🎡 <span class="zh">选题 B：《随机抽签转盘》</span>
+            <span class="en en-block">Option B: Random Decision Spinner</span>
+          </h3>
+          <div class="scene-box" style="margin: 8px 0;">
+            <svg viewBox="0 0 320 120" fill="none">
+              <rect width="320" height="120" rx="12" fill="#eff6ff"/>
+              <!-- Wheel -->
+              <circle cx="88" cy="64" r="44" fill="#3b82f6"/>
+              <path d="M88 64 L88 20 A44 44 0 0 1 132 64 Z" fill="#f59e0b"/>
+              <path d="M88 64 L132 64 A44 44 0 0 1 88 108 Z" fill="#10b981"/>
+              <path d="M88 64 L88 108 A44 44 0 0 1 44 64 Z" fill="#ec4899"/>
+              <circle cx="88" cy="64" r="14" fill="#ffffff" stroke="#1e3a8a" stroke-width="2"/>
+              <text x="88" y="68" text-anchor="middle" fill="#1e3a8a" font-size="9" font-weight="bold">SPIN</text>
+              <polygon points="88,12 81,23 95,23" fill="#dc2626"/>
+              <!-- Right side presets & history -->
+              <rect x="155" y="16" width="148" height="24" rx="7" fill="#ffffff" stroke="#bfdbfe"/>
+              <text x="229" y="32" text-anchor="middle" fill="#1d4ed8" font-size="11" font-weight="bold">📋 预设: 周末去哪玩</text>
+              <rect x="155" y="48" width="148" height="56" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+              <text x="166" y="66" fill="#475569" font-size="10" font-weight="bold">历史记录 History:</text>
+              <text x="166" y="82" fill="#059669" font-size="11">#1 🎡 游乐场 Arcade</text>
+              <text x="166" y="96" fill="#64748b" font-size="10">#2 🧱 拼乐高 LEGO</text>
+            </svg>
+          </div>
+          <ul class="checklist" onclick="event.stopPropagation()">
+            <li><label><input type="checkbox" data-save="s2_b1" /><span><span class="zh">自由添加、删除选项</span><span class="en en-block">Add & delete custom options</span></span></label></li>
+            <li><label><input type="checkbox" data-save="s2_b2" /><span><span class="zh">有明显的旋转或滚动动画</span><span class="en en-block">Clear spin/roll animation</span></span></label></li>
+            <li><label><input type="checkbox" data-save="s2_b3" /><span><span class="zh">显示中奖结果并写入历史记录</span><span class="en en-block">Shows winner & saves History</span></span></label></li>
+            <li><label><input type="checkbox" data-save="s2_b4" /><span><span class="zh">自带 2 套以上预设模板一键切换</span><span class="en en-block">2+ one-click preset templates</span></span></label></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="task-card">
+        <div class="score-bar" style="margin-top:0;">
+          <div class="score-bar-label">
+            👩‍🏫 <span class="zh">老师打分（第2关 · 20分）：功能完整(10) + 提问清晰分步(5) + 主动自测(5)</span>
+            <span class="en en-block">Teacher Score (Part 2 · 20 pts): Completeness (10) + Prompting (5) + Self-testing (5)</span>
+          </div>
+          <div class="score-input-wrap">
+            <button type="button" class="quick-score-btn" onclick="setScore('s2_main', 10)">10</button>
+            <button type="button" class="quick-score-btn" onclick="setScore('s2_main', 15)">15</button>
+            <button type="button" class="quick-score-btn" onclick="setScore('s2_main', 20)">满分20</button>
+            <input type="number" class="score-input" min="0" max="20" value="0" data-score="s2_main" data-stage-group="2" />
+            <span>/ 20</span>
+          </div>
+        </div>
+        <textarea rows="2" data-save="s2_notes" placeholder="选填：记录用了什么 AI 工具或作品亮点... / Optional build notes..."></textarea>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-outline" onclick="goStage(1)">← <span class="zh">上一关</span><span class="en">Prev</span></button>
+        <button class="btn btn-primary" onclick="goStage(3)"><span class="zh">下一关：翻牌改需求 →</span><span class="en">Next: Part 3 →</span></button>
+      </div>
+    </section>
+
+    <!-- ==================== PART 3: CLIENT TICKETS (15 pts) ==================== -->
+    <section id="stage-3" class="stage-panel">
+      <div class="stage-header">
+        <div>
+          <span class="stage-badge">Part 3 · 15 min · 15 pts</span>
+          <h2 class="stage-title">
+            <span class="zh">第三关：甲方突袭翻牌（3 张修改单）</span>
+            <span class="en en-block">Part 3: Surprise Client Tickets (3 Cards)</span>
+          </h2>
+          <p class="stage-goal">
+            <span class="zh">逐张翻开修改单！重点：加上新功能的同时，不能把原来的功能改坏。</span>
+            <span class="en en-block">Flip one ticket at a time! Add new features without breaking old ones.</span>
+          </p>
+        </div>
+        <button class="btn btn-outline no-print" onclick="setTimerMinutes(15)">⏱️ 15m</button>
+      </div>
+
+      <!-- Ticket 1 -->
+      <div class="task-card">
+        <div class="task-top">
+          <div class="task-title">🔥 <span class="zh">修改单 #1：加一个新玩法机制</span><span class="en en-block">Ticket #1: Add a New Mechanic</span></div>
+          <span class="pts-tag">6 pts</span>
+        </div>
+        <div id="t3_1_lock" class="ticket-locked">
+          <button class="btn btn-primary" onclick="unlockTicket('t3_1')">🔓 <span class="zh">点击翻开修改单 #1</span><span class="en">Flip Ticket #1</span></button>
+        </div>
+        <div id="t3_1_body" class="ticket-body hidden">
+          <div class="scene-box">
+            <svg viewBox="0 0 480 86" fill="none">
+              <rect width="230" height="86" rx="12" fill="#fff7ed" stroke="#fed7aa"/>
+              <text x="115" y="28" text-anchor="middle" fill="#c2410c" font-size="13" font-weight="bold">🎮 选题 A: 连击 + 加速</text>
+              <text x="115" y="52" text-anchor="middle" fill="#ea580c" font-size="16" font-weight="bold">3x COMBO → 2倍分! ⚡</text>
+              <text x="115" y="72" text-anchor="middle" fill="#9a3412" font-size="11">越玩速度越快 Speed Up</text>
+
+              <rect x="250" width="230" height="86" rx="12" fill="#f0fdf4" stroke="#bbf7d0"/>
+              <text x="365" y="28" text-anchor="middle" fill="#15803d" font-size="13" font-weight="bold">🎡 选题 B: 不重复开关</text>
+              <rect x="315" y="38" width="44" height="22" rx="11" fill="#22c55e"/>
+              <circle cx="348" cy="49" r="8" fill="#fff"/>
+              <text x="386" y="53" fill="#166534" font-size="12" font-weight="bold">ON</text>
+              <text x="365" y="74" text-anchor="middle" fill="#166534" font-size="11">抽完提示“全部抽完啦”</text>
+            </svg>
+          </div>
+          <div class="score-bar">
+            <div class="score-bar-label">👩‍🏫 <span class="zh">老师打分：新机制正常且未改坏旧功能</span><span class="en en-block">Teacher Score: Works cleanly with zero regressions.</span></div>
+            <div class="score-input-wrap">
+              <button type="button" class="quick-score-btn" onclick="setScore('s3_t1', 3)">3</button>
+              <button type="button" class="quick-score-btn" onclick="setScore('s3_t1', 6)">满分6</button>
+              <input type="number" class="score-input" min="0" max="6" value="0" data-score="s3_t1" data-stage-group="3" />
+              <span>/ 6</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ticket 2 -->
+      <div class="task-card">
+        <div class="task-top">
+          <div class="task-title">✨ <span class="zh">修改单 #2：让体验更“爽”</span><span class="en en-block">Ticket #2: Make It Feel Juicy!</span></div>
+          <span class="pts-tag">5 pts</span>
+        </div>
+        <div id="t3_2_lock" class="ticket-locked">
+          <button class="btn btn-primary" onclick="unlockTicket('t3_2')">🔓 <span class="zh">点击翻开修改单 #2</span><span class="en">Flip Ticket #2</span></button>
+        </div>
+        <div id="t3_2_body" class="ticket-body hidden">
+          <div class="quote-box">
+            💬 <span class="zh">用户说：“玩起来有点干巴巴的，不够爽，帮我变好玩一点！”</span>
+            <span class="en en-block">User: "It feels a bit flat/boring—make it feel more exciting!"</span>
+          </div>
+          <div class="example-box">
+            <div class="example-title">💡 <span class="zh">把模糊要求变成具体点子</span><span class="en">Turn vague feedback into specifics</span></div>
+            <span class="zh">例如加：🔊 音效 + ✨ 粒子特效 + 🎯 按钮弹性动画 + 🎨 更舒服的配色间距</span>
+            <span class="en en-block">E.g. 🔊 SFX + ✨ Particle burst + 🎯 Bouncy buttons + 🎨 Better colors/spacing</span>
+          </div>
+          <div class="score-bar">
+            <div class="score-bar-label">👩‍🏫 <span class="zh">老师打分：能提出具体改动指令而非照搬原话</span><span class="en en-block">Teacher Score: Gives concrete instructions.</span></div>
+            <div class="score-input-wrap">
+              <button type="button" class="quick-score-btn" onclick="setScore('s3_t2', 3)">3</button>
+              <button type="button" class="quick-score-btn" onclick="setScore('s3_t2', 5)">满分5</button>
+              <input type="number" class="score-input" min="0" max="5" value="0" data-score="s3_t2" data-stage-group="3" />
+              <span>/ 5</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ticket 3 -->
+      <div class="task-card">
+        <div class="task-top">
+          <div class="task-title">📱 <span class="zh">修改单 #3：适配手机窄屏</span><span class="en en-block">Ticket #3: Fix Phone Layout</span></div>
+          <span class="pts-tag">4 pts</span>
+        </div>
+        <div id="t3_3_lock" class="ticket-locked">
+          <button class="btn btn-primary" onclick="unlockTicket('t3_3')">🔓 <span class="zh">点击翻开修改单 #3</span><span class="en">Flip Ticket #3</span></button>
+        </div>
+        <div id="t3_3_body" class="ticket-body hidden">
+          <div class="scene-box">
+            <svg viewBox="0 0 420 90" fill="none">
+              <!-- Bad phone -->
+              <rect x="40" y="8" width="76" height="74" rx="12" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+              <rect x="46" y="34" width="38" height="18" rx="4" fill="#ef4444"/>
+              <rect x="74" y="38" width="48" height="18" rx="4" fill="#dc2626" opacity="0.85"/>
+              <text x="78" y="25" text-anchor="middle" fill="#b91c1c" font-size="11" font-weight="bold">❌ 挤在一起</text>
+              <!-- Arrow -->
+              <path d="M150 45 L220 45" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+              <polygon points="228,45 216,38 216,52" fill="#2563eb"/>
+              <!-- Good phone -->
+              <rect x="260" y="8" width="76" height="74" rx="12" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="2"/>
+              <text x="298" y="24" text-anchor="middle" fill="#047857" font-size="11" font-weight="bold">✅ 整齐竖排</text>
+              <rect x="270" y="31" width="56" height="16" rx="5" fill="#10b981"/>
+              <rect x="270" y="52" width="56" height="16" rx="5" fill="#10b981"/>
+            </svg>
+          </div>
+          <div class="score-bar">
+            <div class="score-bar-label">👩‍🏫 <span class="zh">老师打分：拉窄浏览器后排版整齐不重叠</span><span class="en en-block">Teacher Score: Clean mobile layout with no overlap.</span></div>
+            <div class="score-input-wrap">
+              <button type="button" class="quick-score-btn" onclick="setScore('s3_t3', 2)">2</button>
+              <button type="button" class="quick-score-btn" onclick="setScore('s3_t3', 4)">满分4</button>
+              <input type="number" class="score-input" min="0" max="4" value="0" data-score="s3_t3" data-stage-group="3" />
+              <span>/ 4</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-outline" onclick="goStage(2)">← <span class="zh">上一关</span><span class="en">Prev</span></button>
+        <button class="btn btn-primary" onclick="goStage(4)"><span class="zh">下一关：贪吃蛇抓 Bug →</span><span class="en">Next: Part 4 →</span></button>
+      </div>
+    </section>
+
+    <!-- ==================== PART 4: BUG HUNT (15 pts) ==================== -->
+    <section id="stage-4" class="stage-panel">
+      <div class="stage-header">
+        <div>
+          <span class="stage-badge">Part 4 · 10 min · 15 pts</span>
+          <h2 class="stage-title">
+            <span class="zh">第四关：贪吃蛇救火抓 Bug</span>
+            <span class="en en-block">Part 4: Neon Snake Bug Hunt</span>
+          </h2>
+          <p class="stage-goal">
+            <span class="zh">打开坏掉的贪吃蛇游戏，用 AI 抓出 3 个任务里的 Bug！</span>
+            <span class="en en-block">Open the broken Neon Snake game and complete all 3 rescue missions with AI!</span>
+          </p>
+        </div>
+        <button class="btn btn-outline no-print" onclick="setTimerMinutes(10)">⏱️ 10m</button>
+      </div>
+
+      <!-- Visual Launch Card -->
+      <div class="task-card" style="background: linear-gradient(135deg, #0f172a, #1e293b); color:#fff; border:none;">
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px;">
+          <div style="display:flex; align-items:center; gap:14px;">
+            <svg width="84" height="64" viewBox="0 0 84 64" fill="none">
+              <rect width="84" height="64" rx="12" fill="#020617" stroke="#38bdf8" stroke-width="2"/>
+              <rect x="14" y="26" width="12" height="12" rx="3" fill="#22c55e"/>
+              <rect x="28" y="26" width="12" height="12" rx="3" fill="#22c55e"/>
+              <rect x="42" y="26" width="12" height="12" rx="3" fill="#38bdf8"/>
+              <circle cx="68" cy="32" r="6" fill="#f43f5e"/>
+              <text x="68" y="18" text-anchor="middle" font-size="14">🐞</text>
+            </svg>
+            <div>
+              <h3 style="font-size:17px; color:#38bdf8;">🐍 snake-bug-hunt.html</h3>
+              <p style="font-size:13px; color:#cbd5e1; margin-top:3px;">
+                <span class="zh">点右边打开试玩，再把代码交给 AI 一起修！</span>
+                <span class="en en-block">Open to playtest, then debug it with your AI tool!</span>
+              </p>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a class="btn btn-success" href="./snake-bug-hunt.html" target="_blank">▶ <span class="zh">打开游戏</span><span class="en">Open Game</span></a>
+            <a class="btn btn-outline" href="./snake-bug-hunt.html" download="snake-bug-hunt.html">⬇ <span class="zh">下载</span><span class="en">Download</span></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Visual Bug Cards -->
+      <div class="task-card">
+        <div class="task-top">
+          <div class="task-title">🐞 <span class="zh">任务 1：试玩并找出“吃苹果计分”的奇怪 Bug</span><span class="en en-block">Mission 1: Spot & Fix the Weird Apple Score Bug</span></div>
+          <span class="pts-tag">5 pts</span>
+        </div>
+        <div class="example-box">
+          <div class="example-title">💡 <span class="zh">小提示：玩起来吃一个红苹果，仔细看上面的分数变化！</span><span class="en">Hint: Eat a red apple and watch the Score number carefully!</span></div>
+        </div>
+        <div class="score-bar">
+          <div class="score-bar-label">👩‍🏫 <span class="zh">老师打分：发现“吃苹果反而扣分(-10)”并让 AI 改成 +10</span><span class="en en-block">Teacher Score: Spots apple subtracting -10 pts & fixes to +10.</span></div>
+          <div class="score-input-wrap">
+            <button type="button" class="quick-score-btn" onclick="setScore('s4_b1', 3)">3</button>
+            <button type="button" class="quick-score-btn" onclick="setScore('s4_b1', 5)">满分5</button>
+            <input type="number" class="score-input" min="0" max="5" value="0" data-score="s4_b1" data-stage-group="4" />
+            <span>/ 5</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-top">
+          <div class="task-title">🕵️ <span class="zh">任务 2：玩完一局点“再来一局”发现 2 个暗坑</span><span class="en en-block">Mission 2: Find 2 Hidden Bugs on "Play Again"</span></div>
+          <span class="pts-tag">6 pts</span>
+        </div>
+        <div class="example-box">
+          <div class="example-title">💡 <span class="zh">汇报口诀：做了什么 → 应该怎样 → 实际怎样</span><span class="en">Formula: What I did → Expected → Actual</span></div>
+        </div>
+        <div class="score-bar">
+          <div class="score-bar-label">👩‍🏫 <span class="zh">老师打分：发现并修复“分数不清零”+“速度翻倍”</span><span class="en en-block">Teacher Score: Fixes both score-reset & speed-doubling.</span></div>
+          <div class="score-input-wrap">
+            <button type="button" class="quick-score-btn" onclick="setScore('s4_b2', 3)">3</button>
+            <button type="button" class="quick-score-btn" onclick="setScore('s4_b2', 6)">满分6</button>
+            <input type="number" class="score-input" min="0" max="6" value="0" data-score="s4_b2" data-stage-group="4" />
+            <span>/ 6</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-card">
+        <div class="task-top">
+          <div class="task-title">🛡️ <span class="zh">任务 3：检查原有 🔊音效 / 🏆最高分 / 🎨样式 都完好</span><span class="en en-block">Mission 3: Verify 🔊SFX / 🏆Best / 🎨Style Still Work</span></div>
+          <span class="pts-tag">4 pts</span>
+        </div>
+        <div class="score-bar">
+          <div class="score-bar-label">👩‍🏫 <span class="zh">老师打分：修完后亲自复测原功能未受损</span><span class="en en-block">Teacher Score: Verifies original features weren't broken.</span></div>
+          <div class="score-input-wrap">
+            <button type="button" class="quick-score-btn" onclick="setScore('s4_b3', 2)">2</button>
+            <button type="button" class="quick-score-btn" onclick="setScore('s4_b3', 4)">满分4</button>
+            <input type="number" class="score-input" min="0" max="4" value="0" data-score="s4_b3" data-stage-group="4" />
+            <span>/ 4</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Examiner Answer Key -->
+      <div class="answer-key examiner-only">
+        <h3>🔑 <span class="zh">考官参考答案卡（仅考官模式可见）</span><span class="en">Examiner Answer Key</span></h3>
+        <ul style="margin-left: 18px; font-size: 13px; line-height: 1.7;">
+          <li><strong>Bug 1 (5 pts):</strong> <code>step()</code> 中吃苹果写成了 <code>score -= 10;</code>（每吃一个苹果扣 10 分变负数），应改为 <code>score += 10;</code>。</li>
+          <li><strong>Bug 2 (6 pts):</strong> <code>initGame()</code> 漏了 <code>score = 0;</code> 和 <code>if (gameLoop) clearInterval(gameLoop);</code>，导致点“再来一局”后分数不清零、速度翻倍。</li>
+          <li><strong>Check 3 (4 pts):</strong> 确认 🔊 音效开关、🏆 最高分保存、双语霓虹样式未被删改。</li>
+        </ul>
+<pre>function initGame() {
+  if (gameLoop) clearInterval(gameLoop); // 修复速度翻倍
+  score = 0;                             // 修复分数不清零
+  // ...
+}
+// step() 中吃苹果逻辑：
+score += 10; // 原代码误写为 score -= 10;</pre>
+      </div>
+
+      <div class="stage-footer">
+        <button class="btn btn-outline" onclick="goStage(3)">← <span class="zh">上一关</span><span class="en">Prev</span></button>
+        <button class="btn btn-success" onclick="goStage(5)">🏆 <span class="zh">查看成绩单</span><span class="en">View Report</span></button>
+      </div>
+    </section>
+
+    <!-- ==================== PART 5: REPORT CARD ==================== -->
+    <section id="stage-5" class="stage-panel">
+      <div class="report-hero">
+        <div>
+          <div id="reportLevelPill" class="level-pill">L1 许愿型玩家 · Wishful Prompter</div>
+          <h2 style="font-size: 26px; margin-bottom: 6px;">
+            <span id="reportStudentName">小创作者</span> ·
+            <span class="zh">能力评估报告</span>
+            <span class="en">Assessment Report</span>
+          </h2>
+          <p id="reportAdvice" style="opacity: 0.94; font-size: 14px; max-width: 560px;"></p>
+        </div>
+        <div class="report-score-big">
+          <span id="reportTotalScore" style="font-size: 54px; opacity: 1;">0</span><span> / 100</span>
+        </div>
+      </div>
+
+      <div class="task-card no-print">
+        <h3 style="font-size: 17px; margin-bottom: 6px;">
+          👩‍🏫 <span class="zh">老师实战打分快速录入（与第 2、3、4 关实时同步）</span>
+          <span class="en en-block">Teacher Quick Score Entry (Synced with Parts 2, 3 & 4)</span>
+        </h3>
+        <div class="teacher-summary-grid">
+          <div class="teacher-summary-item">
+            <div style="font-size:13px; font-weight:800;">🛠️ <span class="zh">第2关：造作品 (20分)</span><span class="en">Part 2 Build (20)</span></div>
+            <div class="score-input-wrap">
+              <span style="font-size:12px; color:#64748b;">得分:</span>
+              <input type="number" class="score-input" min="0" max="20" value="0" data-sync-score="s2_main" />
+              <span>/ 20</span>
+            </div>
+          </div>
+          <div class="teacher-summary-item">
+            <div style="font-size:13px; font-weight:800;">🎫 <span class="zh">第3关：改需求 (15分)</span><span class="en">Part 3 Edits (15)</span></div>
+            <div style="display:flex; flex-direction:column; gap:6px; font-size:12px;">
+              <div class="score-input-wrap"><span>#1 新机制:</span><input type="number" class="score-input" style="width:54px;" min="0" max="6" value="0" data-sync-score="s3_t1" /><span>/6</span></div>
+              <div class="score-input-wrap"><span>#2 改体验:</span><input type="number" class="score-input" style="width:54px;" min="0" max="5" value="0" data-sync-score="s3_t2" /><span>/5</span></div>
+              <div class="score-input-wrap"><span>#3 手机版:</span><input type="number" class="score-input" style="width:54px;" min="0" max="4" value="0" data-sync-score="s3_t3" /><span>/4</span></div>
+            </div>
+          </div>
+          <div class="teacher-summary-item">
+            <div style="font-size:13px; font-weight:800;">🐞 <span class="zh">第4关：修Bug (15分)</span><span class="en">Part 4 Debug (15)</span></div>
+            <div style="display:flex; flex-direction:column; gap:6px; font-size:12px;">
+              <div class="score-input-wrap"><span>#1 计分错:</span><input type="number" class="score-input" style="width:54px;" min="0" max="5" value="0" data-sync-score="s4_b1" /><span>/5</span></div>
+              <div class="score-input-wrap"><span>#2 重开坑:</span><input type="number" class="score-input" style="width:54px;" min="0" max="6" value="0" data-sync-score="s4_b2" /><span>/6</span></div>
+              <div class="score-input-wrap"><span>#3 防破坏:</span><input type="number" class="score-input" style="width:54px;" min="0" max="4" value="0" data-sync-score="s4_b3" /><span>/4</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="task-card">
+        <h3 style="font-size: 17px; margin-bottom: 14px;">
+          📊 <span class="zh">得分雷达（选择题 50 分 + 实战 50 分）</span>
+          <span class="en en-block">Score Breakdown (50 pts Quiz + 50 pts Hands-On)</span>
+        </h3>
+        <div id="breakdownBars"></div>
+      </div>
+
+      <div class="task-card">
+        <h3 style="font-size: 17px; margin-bottom: 8px;">🧭 <span class="zh">段位对照表</span><span class="en">Level Rubric</span></h3>
+        <table class="rubric-table">
+          <thead>
+            <tr>
+              <th><span class="zh">分数</span><span class="en">Score</span></th>
+              <th><span class="zh">段位</span><span class="en">Level</span></th>
+              <th><span class="zh">下阶段重点培养</span><span class="en">Next Steps</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-level="L1">
+              <td>&lt; 60</td>
+              <td>🌱 <strong>L1 许愿型玩家</strong><br />Wishful Prompter</td>
+              <td><span class="zh">练习结构化写需求，养成改完自测习惯。</span><span class="en en-block">Practice clear specs & self-testing.</span></td>
+            </tr>
+            <tr data-level="L2">
+              <td>60–75</td>
+              <td>💬 <strong>L2 对话型创作者</strong><br />Conversational Builder</td>
+              <td><span class="zh">训练分步开发、看 F12 报错与版本回退。</span><span class="en en-block">Train step-by-step building, F12 errors & rollbacks.</span></td>
+            </tr>
+            <tr data-level="L3">
+              <td>76–89</td>
+              <td>🎯 <strong>L3 小小产品经理</strong><br />Junior Product Maker</td>
+              <td><span class="zh">引入多文件结构、数据存储与上线分享。</span><span class="en en-block">Multi-file apps, persistence & live publishing.</span></td>
+            </tr>
+            <tr data-level="L4">
+              <td>90–100</td>
+              <td>🚀 <strong>L4 独立 AI 工程师</strong><br />Independent AI Engineer</td>
+              <td><span class="zh">做解决真实痛点的完整作品，接触代码读写与 Git。</span><span class="en en-block">Real-world projects, code reading/writing & Git.</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="stage-footer no-print">
+        <button class="btn btn-outline" onclick="goStage(4)">← <span class="zh">返回第4关</span><span class="en">Back</span></button>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-danger-outline" onclick="resetExam()">🗑️ <span class="zh">清空重考</span><span class="en">Reset</span></button>
+          <button class="btn btn-primary" onclick="window.print()">🖨️ <span class="zh">打印 / 导出 PDF</span><span class="en">Print / PDF</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "vibe_coding_exam_v3";
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+
+    // ---- 10 Visual Multiple-Choice Questions (5 pts each = 50 pts) ----
+    const MCQS = [
+      {
+        id: "q1",
+        zhQ: "1. 想让 AI 做一个“接苹果游戏”，哪句提示词最容易一次做对？",
+        enQ: "1. Which prompt makes AI build an 'Apple Catcher' game right on the first try?",
+        answer: "B",
+        zhExp: "说清玩法、按键、输赢和画风，AI 就不用瞎猜啦！",
+        enExp: "Clear controls, rules, and art style help AI nail it first try!",
+        svg: `<svg viewBox="0 0 460 105" fill="none">
+          <rect width="460" height="105" rx="12" fill="#f0fdf4"/>
+          <circle cx="110" cy="28" r="13" fill="#ef4444"/><path d="M110 15 Q116 8 122 12" stroke="#16a34a" stroke-width="2.5" fill="none"/>
+          <circle cx="190" cy="46" r="13" fill="#ef4444"/><path d="M190 33 Q196 26 202 30" stroke="#16a34a" stroke-width="2.5" fill="none"/>
+          <path d="M155 72 L225 72 L215 94 L165 94 Z" fill="#d97706"/>
+          <rect x="275" y="18" width="165" height="28" rx="8" fill="#ffffff" stroke="#86efac"/>
+          <text x="357" y="36" text-anchor="middle" fill="#15803d" font-size="12" font-weight="bold">⬅️ ➡️ 移动 · +1分</text>
+          <rect x="275" y="56" width="165" height="28" rx="8" fill="#ffffff" stroke="#fca5a5"/>
+          <text x="357" y="74" text-anchor="middle" fill="#b91c1c" font-size="12" font-weight="bold">漏掉 3 个 = 结束</text>
+        </svg>`,
+        options: [
+          { k: "A", zh: "帮我做一个超好玩的接苹果游戏！", en: "Make a super fun apple game!" },
+          { k: "B", zh: "网页接苹果：左右键移篮子，接到+1分，漏3个结束，卡通风。", en: "Web apple catcher: Left/Right arrows, +1 pt, miss 3 = over, cartoon style." },
+          { k: "C", zh: "帮我写代码，要很酷的那种。", en: "Write some really cool code." },
+          { k: "D", zh: "用最难的语言画一个苹果。", en: "Draw an apple in the hardest language." }
+        ]
+      },
+      {
+        id: "q2",
+        zhQ: "2. 做“电子宠物大网站（喂食+金币+衣服+榜单）”，怎么安排最稳？",
+        enQ: "2. How should you build a big 'Virtual Pet Website' without breaking it?",
+        answer: "B",
+        zhExp: "像搭乐高一样分步做：先做核心玩法，再一层层加功能！",
+        enExp: "Build like LEGO: core loop first, then stack features step by step!",
+        svg: `<svg viewBox="0 0 460 100" fill="none">
+          <rect width="460" height="100" rx="12" fill="#eff6ff"/>
+          <rect x="20" y="28" width="90" height="44" rx="10" fill="#2563eb"/><text x="65" y="55" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">1️⃣ 喂食</text>
+          <text x="123" y="55" text-anchor="middle" fill="#2563eb" font-size="16" font-weight="bold">→</text>
+          <rect x="136" y="28" width="90" height="44" rx="10" fill="#0ea5e9"/><text x="181" y="55" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">2️⃣ 金币</text>
+          <text x="239" y="55" text-anchor="middle" fill="#0ea5e9" font-size="16" font-weight="bold">→</text>
+          <rect x="252" y="28" width="90" height="44" rx="10" fill="#10b981"/><text x="297" y="55" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">3️⃣ 衣服</text>
+          <text x="355" y="55" text-anchor="middle" fill="#10b981" font-size="16" font-weight="bold">→</text>
+          <rect x="368" y="28" width="74" height="44" rx="10" fill="#f59e0b"/><text x="405" y="55" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">4️⃣ 榜单</text>
+        </svg>`,
+        options: [
+          { k: "A", zh: "一口气把 20 个功能塞进一句话。", en: "Put all 20 features in one prompt." },
+          { k: "B", zh: "先做“喂食”能玩了，再一步步加金币、衣服和榜单。", en: "Build 'Feeding' first, test it, then add coins, outfits & leaderboard." },
+          { k: "C", zh: "先花半小时挑按钮颜色，功能以后再说。", en: "Spend 30 min picking colors first." },
+          { k: "D", zh: "每加一个功能就全部删掉重做。", en: "Delete everything and restart each time." }
+        ]
+      },
+      {
+        id: "q3",
+        zhQ: "3. 点“开始游戏”按钮没反应！怎么找 AI 修得最快？",
+        enQ: "3. The 'Start' button does nothing! What's the fastest way to fix it?",
+        answer: "C",
+        zhExp: "按 F12 看 Console 红色报错发给 AI，就像把体检报告直接给医生！",
+        enExp: "Copying the red F12 Console error gives AI the exact diagnosis!",
+        svg: `<svg viewBox="0 0 460 105" fill="none">
+          <rect width="460" height="105" rx="12" fill="#fef2f2"/>
+          <rect x="24" y="18" width="140" height="70" rx="10" fill="#fff" stroke="#cbd5e1"/>
+          <rect x="48" y="42" width="92" height="26" rx="8" fill="#94a3b8"/>
+          <text x="94" y="59" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">▶ Start (卡住)</text>
+          <text x="190" y="58" text-anchor="middle" font-size="20">🔍</text>
+          <rect x="216" y="18" width="220" height="70" rx="10" fill="#0f172a"/>
+          <text x="230" y="38" fill="#94a3b8" font-size="11" font-weight="bold">F12 Console</text>
+          <rect x="228" y="48" width="196" height="26" rx="6" fill="#450a0a"/>
+          <text x="236" y="65" fill="#f87171" font-size="11" font-family="monospace">❌ ReferenceError: initGmae</text>
+        </svg>`,
+        options: [
+          { k: "A", zh: "只发三个字：“坏了，重做！”", en: "Reply: 'Broken, redo it!'" },
+          { k: "B", zh: "骂 AI：“你怎么这么笨？”", en: "Say: 'Why are you so dumb?'" },
+          { k: "C", zh: "按 F12 复制红色报错给 AI，说点开始后报这个错。", en: "Copy the F12 red error to AI and say it happens on Start." },
+          { k: "D", zh: "关掉电脑明天再试。", en: "Turn off the PC until tomorrow." }
+        ]
+      },
+      {
+        id: "q4",
+        zhQ: "4. 朋友说你的游戏“干巴巴的，不够爽”，怎么指挥 AI 改？",
+        enQ: "4. A friend says your game feels 'flat and boring.' How do you prompt AI?",
+        answer: "B",
+        zhExp: "把模糊感觉拆成具体元素：音效、特效、连击反馈！",
+        enExp: "Turn vague feelings into concrete upgrades: SFX, effects, and combos!",
+        svg: `<svg viewBox="0 0 460 100" fill="none">
+          <rect width="460" height="100" rx="12" fill="#fffbeb"/>
+          <rect x="24" y="18" width="160" height="64" rx="10" fill="#e2e8f0"/>
+          <text x="104" y="48" text-anchor="middle" fill="#64748b" font-size="22">😐</text>
+          <text x="104" y="68" text-anchor="middle" fill="#64748b" font-size="11">干巴巴 Boring</text>
+          <text x="225" y="56" text-anchor="middle" fill="#d97706" font-size="20" font-weight="bold">➜</text>
+          <rect x="260" y="18" width="176" height="64" rx="10" fill="#1e293b"/>
+          <text x="348" y="45" text-anchor="middle" fill="#facc15" font-size="14" font-weight="bold">✨ +10! 🔊 2x COMBO</text>
+          <text x="348" y="67" text-anchor="middle" fill="#4ade80" font-size="12">🤩 超爽 Juicy!</text>
+        </svg>`,
+        options: [
+          { k: "A", zh: "原话发给 AI：“改得爽一点。”", en: "Copy-paste: 'Make it more exciting.'" },
+          { k: "B", zh: "具体要求：“加得分音效、+10 飘字特效和 3 连击双倍分。”", en: "Specific: 'Add score SFX, +10 popup, and 3x combo bonus.'" },
+          { k: "C", zh: "把所有文字全改成大红色。", en: "Turn every word bright red." },
+          { k: "D", zh: "删掉一半代码让它变短。", en: "Delete half the code." }
+        ]
+      },
+      {
+        id: "q5",
+        zhQ: "5. 给贪吃蛇加“护盾道具”，怎么防止 AI 把原来的音效和最高分删掉？",
+        enQ: "5. Adding a 'Shield' to Snake—how do you keep AI from deleting SFX & High Score?",
+        answer: "B",
+        zhExp: "明确告诉 AI“只加什么、别动什么”，就能保护老功能！",
+        enExp: "Clearly state what to add and what NOT to touch!",
+        svg: `<svg viewBox="0 0 460 100" fill="none">
+          <rect width="460" height="100" rx="12" fill="#ecfdf5"/>
+          <rect x="26" y="20" width="230" height="60" rx="12" fill="#ffffff" stroke="#10b981" stroke-width="2.5"/>
+          <text x="141" y="42" text-anchor="middle" fill="#047857" font-size="12" font-weight="bold">🛡️ 保护区 Do NOT Touch</text>
+          <text x="141" y="65" text-anchor="middle" fill="#065f46" font-size="13">🔊 音效 · 🏆 最高分 · 🎨 样式</text>
+          <text x="290" y="56" text-anchor="middle" fill="#2563eb" font-size="22" font-weight="bold">+</text>
+          <rect x="320" y="24" width="114" height="52" rx="12" fill="#2563eb"/>
+          <text x="377" y="55" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">⚡ 新护盾道具</text>
+        </svg>`,
+        options: [
+          { k: "A", zh: "什么都不说，祈祷 AI 不会删。", en: "Say nothing and hope for luck." },
+          { k: "B", zh: "明确叮嘱：“只加护盾，别改原来的音效、最高分和样式。”", en: "Say: 'Only add shield—do NOT change SFX, high score, or styling.'" },
+          { k: "C", zh: "删光旧代码让 AI 全部重写。", en: "Delete all old code and rewrite." },
+          { k: "D", zh: "只发两个字：“护盾”。", en: "Send one word: 'Shield'." }
+        ]
+      },
+      {
+        id: "q6",
+        zhQ: "6. AI 连续改了 5 轮后，网页突然变成一片白屏！最聪明的急救法是？",
+        enQ: "6. After 5 edits, the whole webpage turns blank! What's the smartest rescue?",
+        answer: "B",
+        zhExp: "先回退到上一个能用的版本，或看 F12 报错精准修，别盲目乱改！",
+        enExp: "Roll back to the last working version or inspect F12 Console errors!",
+        svg: `<svg viewBox="0 0 460 100" fill="none">
+          <rect width="460" height="100" rx="12" fill="#f8fafc"/>
+          <rect x="32" y="20" width="130" height="60" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+          <text x="97" y="48" text-anchor="middle" fill="#047857" font-size="13" font-weight="bold">✅ v4 好用版本</text>
+          <text x="97" y="66" text-anchor="middle" fill="#059669" font-size="11">Working Backup</text>
+          <path d="M286 38 Q230 10 174 38" stroke="#2563eb" stroke-width="3" fill="none"/>
+          <polygon points="168,42 180,32 182,44" fill="#2563eb"/>
+          <text x="230" y="64" text-anchor="middle" fill="#2563eb" font-size="12" font-weight="bold">↩️ 回退 Undo</text>
+          <rect x="296" y="20" width="130" height="60" rx="10" fill="#ffffff" stroke="#ef4444" stroke-width="2" stroke-dasharray="5 4"/>
+          <text x="361" y="55" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="bold">⬜ v5 白屏了!</text>
+        </svg>`,
+        options: [
+          { k: "A", zh: "继续让 AI 盲目乱改 10 次。", en: "Keep asking AI 'fix it' 10 more times." },
+          { k: "B", zh: "回退到上一个能用的备份，或看 F12 报错精准修。", en: "Roll back to last working backup, or fix via F12 error." },
+          { k: "C", zh: "把浏览器卸载重装。", en: "Uninstall the browser." },
+          { k: "D", zh: "把屏幕亮度调到最大。", en: "Turn screen brightness to max." }
+        ]
+      },
+      {
+        id: "q7",
+        zhQ: "7. AI 做完“抽签转盘”后自信地说“100% 完美啦！”，你下一步应该？",
+        enQ: "7. AI finishes your Spinner and says '100% Perfect!' What do you do next?",
+        answer: "B",
+        zhExp: "自己当“小测试员”，专门去点空输入、全抽完、窄窗口这些容易出错的地方！",
+        enExp: "Act as a tester—try empty inputs, repeat clicks, and narrow screens!",
+        svg: `<svg viewBox="0 0 460 96" fill="none">
+          <rect width="460" height="96" rx="12" fill="#eff6ff"/>
+          <text x="54" y="56" text-anchor="middle" font-size="30">🕵️</text>
+          <rect x="96" y="24" width="106" height="48" rx="10" fill="#fff" stroke="#93c5fd"/>
+          <text x="149" y="52" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">🧪 空着点添加</text>
+          <rect x="216" y="24" width="106" height="48" rx="10" fill="#fff" stroke="#93c5fd"/>
+          <text x="269" y="52" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">🧪 抽光再点</text>
+          <rect x="336" y="24" width="106" height="48" rx="10" fill="#fff" stroke="#93c5fd"/>
+          <text x="389" y="52" text-anchor="middle" fill="#1e3a8a" font-size="12" font-weight="bold">🧪 拉窄窗口</text>
+        </svg>`,
+        options: [
+          { k: "A", zh: "完全相信 AI，直接交作业。", en: "Trust AI and submit immediately." },
+          { k: "B", zh: "亲自测试所有按钮，故意测“空输入”“抽光再点”“拉窄屏幕”。", en: "Test every button + edge cases (empty input, all drawn, narrow screen)." },
+          { k: "C", zh: "只看一眼标题漂不漂亮。", en: "Only check if the title looks pretty." },
+          { k: "D", zh: "等别人来帮我发现问题。", en: "Wait for others to find bugs." }
+        ]
+      },
+      {
+        id: "q8",
+        zhQ: "8. 电脑上很漂亮，但手机上按钮挤成一团点不到，怎么让 AI 修？",
+        enQ: "8. Looks great on laptop, but buttons overlap on a phone. How should AI fix it?",
+        answer: "B",
+        zhExp: "告诉 AI 在手机窄屏下改成竖排自动适配，按钮就不会挤在一起了！",
+        enExp: "Tell AI to stack buttons vertically on small screens!",
+        svg: `<svg viewBox="0 0 460 96" fill="none">
+          <rect width="460" height="96" rx="12" fill="#f8fafc"/>
+          <rect x="30" y="16" width="140" height="64" rx="8" fill="#e0f2fe" stroke="#38bdf8"/>
+          <rect x="40" y="42" width="36" height="18" rx="4" fill="#2563eb"/>
+          <rect x="82" y="42" width="36" height="18" rx="4" fill="#2563eb"/>
+          <rect x="124" y="42" width="36" height="18" rx="4" fill="#2563eb"/>
+          <text x="100" y="32" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="bold">💻 电脑横排</text>
+          <text x="225" y="54" text-anchor="middle" fill="#64748b" font-size="18">➜</text>
+          <rect x="280" y="10" width="66" height="76" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+          <rect x="290" y="22" width="46" height="14" rx="4" fill="#10b981"/>
+          <rect x="290" y="41" width="46" height="14" rx="4" fill="#10b981"/>
+          <rect x="290" y="60" width="46" height="14" rx="4" fill="#10b981"/>
+          <text x="395" y="52" text-anchor="middle" fill="#047857" font-size="12" font-weight="bold">📱 手机竖排!</text>
+        </svg>`,
+        options: [
+          { k: "A", zh: "写一行字：“请不要用手机打开”。", en: "Add text: 'Do not use on phone.'" },
+          { k: "B", zh: "让 AI 在手机窄屏下把按钮改成竖排、自适应宽度。", en: "Ask AI to stack buttons vertically to fit mobile width." },
+          { k: "C", zh: "把整个网页缩小成蚂蚁那么大。", en: "Shrink the whole page to ant-size." },
+          { k: "D", zh: "把多余按钮全删掉，只留 1 个。", en: "Delete all buttons except one." }
+        ]
+      },
+      {
+        id: "q9",
+        zhQ: "9. 代码里有 <code>let time = 30;</code>（30秒），你只想改成 60 秒，最省事的方法是？",
+        enQ: "9. Code has <code>let time = 30;</code>. You just want 60s. What's easiest & safest?",
+        answer: "B",
+        zhExp: "小数字自己用 Ctrl/Cmd + F 搜出来手改，秒完成还不怕 AI 改乱别处！",
+        enExp: "Ctrl/Cmd + F to tweak a simple number yourself is instant and super safe!",
+        svg: `<svg viewBox="0 0 460 90" fill="none">
+          <rect width="460" height="90" rx="12" fill="#0f172a"/>
+          <rect x="24" y="24" width="190" height="42" rx="8" fill="#1e293b"/>
+          <text x="38" y="50" fill="#cbd5e1" font-size="14" font-family="monospace">let time = </text>
+          <rect x="132" y="33" width="30" height="22" rx="4" fill="#facc15"/>
+          <text x="147" y="49" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="bold" font-family="monospace">30</text>
+          <text x="166" y="50" fill="#cbd5e1" font-size="14" font-family="monospace">;</text>
+          <text x="255" y="50" text-anchor="middle" fill="#38bdf8" font-size="13" font-weight="bold">Ctrl+F ➜</text>
+          <rect x="296" y="24" width="140" height="42" rx="8" fill="#064e3b"/>
+          <text x="366" y="50" text-anchor="middle" fill="#4ade80" font-size="14" font-weight="bold" font-family="monospace">let time = 60;</text>
+        </svg>`,
+        options: [
+          { k: "A", zh: "让 AI 把整个游戏重新生成一遍。", en: "Regenerate the whole game with AI." },
+          { k: "B", zh: "用 Ctrl/Cmd + F 搜 30，自己把 30 改成 60 保存。", en: "Search '30' with Ctrl/Cmd + F and change it to 60 yourself." },
+          { k: "C", zh: "拿便利贴在屏幕上贴一个“60”。", en: "Put a '60' sticky note on the monitor." },
+          { k: "D", zh: "放弃修改，一直玩 30 秒版。", en: "Give up and keep 30 seconds." }
+        ]
+      },
+      {
+        id: "q10",
+        zhQ: "10. 要 AI 做 10 道数学题，它只写了 2 道，后面写 <code>// 其余省略...</code>，怎么办？",
+        enQ: "10. You asked for 10 math questions, AI wrote 2 + <code>// rest omitted...</code>. What now?",
+        answer: "B",
+        zhExp: "AI 有时会偷懒省略代码！识破它并要求完整补全，才是真正的小工程师。",
+        enExp: "Catch AI taking lazy shortcuts and tell it to write all 10 completely!",
+        svg: `<svg viewBox="0 0 460 96" fill="none">
+          <rect width="460" height="96" rx="12" fill="#fefce8"/>
+          <rect x="24" y="14" width="260" height="68" rx="10" fill="#0f172a"/>
+          <text x="38" y="34" fill="#4ade80" font-size="12" font-family="monospace">1. 7 × 8 = ?   ✓</text>
+          <text x="38" y="52" fill="#4ade80" font-size="12" font-family="monospace">2. 9 × 6 = ?   ✓</text>
+          <text x="38" y="70" fill="#fbbf24" font-size="12" font-family="monospace">// 其余 8 道题省略... 😴</text>
+          <text x="372" y="46" text-anchor="middle" font-size="26">🤖💤</text>
+          <text x="372" y="72" text-anchor="middle" fill="#b45309" font-size="12" font-weight="bold">抓到 AI 偷懒啦!</text>
+        </svg>`,
+        options: [
+          { k: "A", zh: "以为自己电脑坏了。", en: "Think your computer is broken." },
+          { k: "B", zh: "识破 AI 偷懒，告诉它：“请把全部 10 道题完整写出来，不要省略。”", en: "Tell AI: 'Write all 10 questions completely—do not omit any!'" },
+          { k: "C", zh: "算了，2 道题也能玩。", en: "Oh well, 2 questions is enough." },
+          { k: "D", zh: "删掉那行注释假装没看见。", en: "Delete the comment and ignore it." }
+        ]
+      }
+    ];
+
+    // Render MCQs
+    function renderMCQs() {
+      const container = document.getElementById("mcqContainer");
+      container.innerHTML = MCQS.map(q => {
+        const picked = state[`mcq_${q.id}`] || "";
+        return `
+          <div class="task-card" id="card_${q.id}">
+            <div class="task-top">
+              <div class="task-title">
+                <span class="zh">${q.zhQ}</span>
+                <span class="en en-block">${q.enQ}</span>
+              </div>
+              <span class="pts-tag">5 pts</span>
+            </div>
+            <div class="scene-box">${q.svg}</div>
+            <div class="mcq-options">
+              ${q.options.map(opt => {
+                const isSelected = picked === opt.k;
+                const isCorrect = opt.k === q.answer;
+                const cls = [
+                  "mcq-option",
+                  isSelected ? "selected" : "",
+                  isCorrect ? "is-correct" : "",
+                  isSelected && !isCorrect ? "is-wrong" : ""
+                ].filter(Boolean).join(" ");
+                return `
+                  <button type="button" class="${cls}" onclick="pickMCQ('${q.id}', '${opt.k}')">
+                    <span class="mcq-letter">${opt.k}</span>
+                    <span>
+                      <span class="zh">${opt.zh}</span>
+                      <span class="en en-block">${opt.en}</span>
+                    </span>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+            <div class="mcq-explain examiner-only">
+              <strong>✅ <span class="zh">答案：${q.answer}</span><span class="en">Answer: ${q.answer}</span></strong> —
+              <span class="zh">${q.zhExp}</span>
+              <span class="en en-block">${q.enExp}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+      updateReport();
+    }
+
+    function pickMCQ(qId, key) {
+      state[`mcq_${qId}`] = key;
+      saveState();
+      renderMCQs();
+    }
+
+    // Default date
+    const dateInput = document.getElementById("examDate");
+    if (!state.examDate) dateInput.value = new Date().toISOString().slice(0, 10);
+
+    // Language Switcher
+    document.querySelectorAll("[data-set-lang]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const lang = btn.dataset.setLang;
+        document.body.dataset.lang = lang;
+        document.querySelectorAll("[data-set-lang]").forEach(b => b.classList.toggle("active", b === btn));
+        state.lang = lang;
+        saveState();
+      });
+    });
+
+    // Examiner Mode
+    document.getElementById("examinerToggleBtn").addEventListener("click", () => {
+      document.body.classList.toggle("examiner-on");
+      state.examiner = document.body.classList.contains("examiner-on");
+      saveState();
+    });
+
+    // Stage Navigation
+    function goStage(num) {
+      document.querySelectorAll(".stage-panel").forEach(p => p.classList.remove("active"));
+      document.getElementById(`stage-${num}`).classList.add("active");
+      document.querySelectorAll(".step-tab").forEach(t => t.classList.toggle("active", Number(t.dataset.stage) === num));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (num === 5) updateReport();
+    }
+    document.querySelectorAll(".step-tab").forEach(tab => {
+      tab.addEventListener("click", () => goStage(Number(tab.dataset.stage)));
+    });
+
+    // Option Select
+    function selectOption(opt) {
+      document.getElementById("optA").classList.toggle("selected", opt === "A");
+      document.getElementById("optB").classList.toggle("selected", opt === "B");
+      document.getElementById("optABadge").textContent = opt === "A" ? "✓ 已选" : "选择";
+      document.getElementById("optBBadge").textContent = opt === "B" ? "✓ 已选" : "选择";
+      state.selectedOpt = opt;
+      saveState();
+    }
+
+    // Ticket Unlock
+    function unlockTicket(id) {
+      document.getElementById(`${id}_lock`).style.display = "none";
+      document.getElementById(`${id}_body`).classList.remove("hidden");
+      state[`unlocked_${id}`] = true;
+      saveState();
+    }
+
+    // Timer
+    let remainingSec = 60 * 60;
+    let timerId = null;
+    const timerDisplay = document.getElementById("timerDisplay");
+    const timerToggleBtn = document.getElementById("timerToggleBtn");
+
+    function renderTimer() {
+      const m = String(Math.floor(remainingSec / 60)).padStart(2, "0");
+      const s = String(remainingSec % 60).padStart(2, "0");
+      timerDisplay.textContent = `${m}:${s}`;
+      timerDisplay.classList.toggle("urgent", remainingSec <= 120);
+    }
+
+    function setTimerMinutes(mins) {
+      clearInterval(timerId);
+      timerId = null;
+      timerToggleBtn.textContent = "▶";
+      remainingSec = mins * 60;
+      renderTimer();
+    }
+
+    timerToggleBtn.addEventListener("click", () => {
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+        timerToggleBtn.textContent = "▶";
+      } else {
+        timerToggleBtn.textContent = "⏸";
+        timerId = setInterval(() => {
+          if (remainingSec > 0) { remainingSec--; renderTimer(); }
+          else { clearInterval(timerId); timerId = null; timerToggleBtn.textContent = "▶"; }
+        }, 1000);
+      }
+    });
+    document.getElementById("timerResetBtn").addEventListener("click", () => setTimerMinutes(60));
+
+    // Persistence & Scoring
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+    document.querySelectorAll("[data-save]").forEach(el => {
+      const key = el.dataset.save;
+      if (el.type === "checkbox") {
+        el.checked = Boolean(state[key]);
+        el.addEventListener("change", () => { state[key] = el.checked; saveState(); });
+      } else {
+        if (state[key] !== undefined) el.value = state[key];
+        el.addEventListener("input", () => { state[key] = el.value; saveState(); updateReport(); });
+      }
+    });
+
+    function setScore(scoreKey, rawVal) {
+      const mainInput = document.querySelector(`[data-score="${scoreKey}"]`);
+      if (!mainInput) return;
+      const max = Number(mainInput.max);
+      const val = Math.max(0, Math.min(max, Number(rawVal) || 0));
+      mainInput.value = val;
+      const syncInput = document.querySelector(`[data-sync-score="${scoreKey}"]`);
+      if (syncInput) syncInput.value = val;
+      state[`score_${scoreKey}`] = val;
+      saveState();
+      updateReport();
+    }
+
+    document.querySelectorAll("[data-score]").forEach(input => {
+      const scoreKey = input.dataset.score;
+      const saved = state[`score_${scoreKey}`];
+      if (saved !== undefined) input.value = saved;
+      input.addEventListener("input", () => setScore(scoreKey, input.value));
+    });
+
+    document.querySelectorAll("[data-sync-score]").forEach(input => {
+      const scoreKey = input.dataset.syncScore;
+      const saved = state[`score_${scoreKey}`];
+      if (saved !== undefined) input.value = saved;
+      input.addEventListener("input", () => setScore(scoreKey, input.value));
+    });
+
+    function updateReport() {
+      let mcqAnswered = 0;
+      let mcqScore = 0;
+      const dotsHtml = MCQS.map(q => {
+        const picked = state[`mcq_${q.id}`];
+        if (picked) {
+          mcqAnswered++;
+          if (picked === q.answer) mcqScore += 5;
+        }
+        return `<span class="mini-dot ${picked ? "done" : ""}"></span>`;
+      }).join("");
+
+      document.getElementById("mcqDots").innerHTML = dotsHtml;
+      document.getElementById("mcqAnsweredCount").textContent = `${mcqAnswered} / ${MCQS.length}`;
+      document.getElementById("mcqScoreBadge").textContent = `${mcqScore} / 50`;
+
+      const stageMax = { 1: 50, 2: 20, 3: 15, 4: 15 };
+      const stageSums = { 1: mcqScore, 2: 0, 3: 0, 4: 0 };
+
+      document.querySelectorAll("[data-score]").forEach(input => {
+        stageSums[Number(input.dataset.stageGroup)] += Number(input.value) || 0;
+      });
+
+      const total = stageSums[1] + stageSums[2] + stageSums[3] + stageSums[4];
+      document.getElementById("liveScore").textContent = total;
+      document.getElementById("reportTotalScore").textContent = total;
+      document.getElementById("reportStudentName").textContent = (state.studentName || "").trim() || "小创作者 / Student";
+
+      let level = "L1", pill = "🌱 L1 许愿型玩家 · Wishful Prompter";
+      let advice = "练习结构化写需求（玩法+规则+画面），养成每次改完后自己测试的习惯。 / Practice clear prompts & self-testing.";
+      if (total >= 90) {
+        level = "L4"; pill = "🚀 L4 独立 AI 工程师 · Independent AI Engineer";
+        advice = "太棒了！理念扎实、迭代稳健、排错冷静，可以开始做解决真实痛点的完整作品并接触代码读写与 Git！ / Outstanding! Ready for real-world projects & Git.";
+      } else if (total >= 76) {
+        level = "L3"; pill = "🎯 L3 小小产品经理 · Junior Product Maker";
+        advice = "掌控力很强！会拆解、会精准 Debug、敢微调代码，下阶段可以尝试多文件项目、本地存储和上线分享。 / Great control! Next: multi-file apps & live publishing.";
+      } else if (total >= 60) {
+        level = "L2"; pill = "💬 L2 对话型创作者 · Conversational Builder";
+        advice = "能做出不错的小作品！下阶段重点训练分步开发、看懂 F12 报错、版本回退与控制修改范围。 / Solid builder! Next: step-by-step plans, F12 errors & rollbacks.";
+      }
+
+      document.getElementById("reportLevelPill").textContent = pill;
+      document.getElementById("reportAdvice").textContent = advice;
+      document.querySelectorAll(".rubric-table tbody tr").forEach(tr => {
+        tr.classList.toggle("current-level", tr.dataset.level === level);
+      });
+
+      const names = {
+        1: "🧠 第1关：看图选择题 (自动判分) | Part 1 Quiz",
+        2: "🛠️ 第2关：从 0 到 1 造作品 | Part 2 Build",
+        3: "🎫 第3关：甲方突袭改需求 | Part 3 Edits",
+        4: "🐞 第4关：贪吃蛇抓 Bug | Part 4 Debug"
+      };
+      document.getElementById("breakdownBars").innerHTML = [1, 2, 3, 4].map(i => {
+        const pct = Math.round((stageSums[i] / stageMax[i]) * 100);
+        return `
+          <div class="bar-row">
+            <div class="bar-head"><span>${names[i]}</span><span>${stageSums[i]} / ${stageMax[i]} (${pct}%)</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function resetExam() {
+      if (!confirm("确定清空所有作答和分数重新开始吗？\nReset all answers and scores?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+
+    if (state.lang) {
+      document.body.dataset.lang = state.lang;
+      document.querySelectorAll("[data-set-lang]").forEach(b => b.classList.toggle("active", b.dataset.setLang === state.lang));
+    }
+    if (state.examiner) document.body.classList.add("examiner-on");
+    if (state.selectedOpt) selectOption(state.selectedOpt);
+    ["t3_1", "t3_2", "t3_3"].forEach(id => { if (state[`unlocked_${id}`]) unlockTicket(id); });
+    renderTimer();
+    renderMCQs();
+  </script>
+</body>
+</html>
