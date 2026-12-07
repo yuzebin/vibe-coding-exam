@@ -40,7 +40,7 @@
     body[data-lang="zh"] .en { display: none !important; }
     body[data-lang="en"] .zh { display: none !important; }
     body[data-lang="bi"] .en-block {
-      display: block; color: var(--text-muted); font-size: 0.88em; margin-top: 2px;
+      display: block; color: #1e293b; font-size: 0.96em; font-weight: 600; margin-top: 3px;
     }
     body[data-lang="en"] .en-block { display: block; color: var(--text); }
     body:not(.examiner-on) .examiner-only { display: none !important; }
@@ -491,27 +491,27 @@
         <div id="optB" class="option-card" onclick="selectOption('B')">
           <span class="option-check" id="optBBadge">选择</span>
           <h3 style="font-size: 16.5px; margin-bottom: 8px;">
-            💰 <span class="zh">练习 B：《小小零花钱记账本》</span>
-            <span class="en en-block">Practice B: Pocket Money Tracker</span>
+            💰 <span class="zh">练习 B：《零花钱记账本》</span>
+            <span class="en en-block">Practice B: Allowance & Pocket Money Tracker</span>
           </h3>
           <div class="scene-box" style="margin: 8px 0;">
             <svg viewBox="0 0 320 115" fill="none">
               <rect width="320" height="115" rx="12" fill="#f0fdf4"/>
               <rect x="18" y="14" width="284" height="34" rx="9" fill="#059669"/>
-              <text x="160" y="36" text-anchor="middle" fill="#fff" font-size="15" font-weight="bold">🐷 当前余额 Balance: ¥65</text>
+              <text x="160" y="36" text-anchor="middle" fill="#fff" font-size="15" font-weight="bold">🐷 Balance 余额: $65</text>
               <rect x="18" y="56" width="136" height="44" rx="8" fill="#ffffff" stroke="#86efac"/>
-              <text x="86" y="75" text-anchor="middle" fill="#15803d" font-size="11" font-weight="bold">🧹 帮洗碗 +¥10</text>
-              <text x="86" y="92" text-anchor="middle" fill="#16a34a" font-size="10">收入 Income</text>
+              <text x="86" y="75" text-anchor="middle" fill="#15803d" font-size="11" font-weight="bold">🧹 Chores +$10</text>
+              <text x="86" y="92" text-anchor="middle" fill="#16a34a" font-size="10">Earned 收入</text>
               <rect x="166" y="56" width="136" height="44" rx="8" fill="#ffffff" stroke="#fca5a5"/>
-              <text x="234" y="75" text-anchor="middle" fill="#b91c1c" font-size="11" font-weight="bold">✏️ 买橡皮 -¥5</text>
-              <text x="234" y="92" text-anchor="middle" fill="#dc2626" font-size="10">支出 Expense</text>
+              <text x="234" y="75" text-anchor="middle" fill="#b91c1c" font-size="11" font-weight="bold">🍦 Ice Cream -$5</text>
+              <text x="234" y="92" text-anchor="middle" fill="#dc2626" font-size="10">Spent 支出</text>
             </svg>
           </div>
           <ul class="checklist" onclick="event.stopPropagation()">
-            <li><label><input type="checkbox" data-save="q2_b1" /><span><span class="zh">可记“收入”和“支出”（填说明和金额）</span><span class="en en-block">Add income & expense with note + amount</span></span></label></li>
-            <li><label><input type="checkbox" data-save="q2_b2" /><span><span class="zh">顶部自动计算并显示当前总余额</span><span class="en en-block">Auto-calculates live balance</span></span></label></li>
-            <li><label><input type="checkbox" data-save="q2_b3" /><span><span class="zh">下方展示收支明细列表，支持删除单条</span><span class="en en-block">Transaction list with delete button</span></span></label></li>
-            <li><label><input type="checkbox" data-save="q2_b4" /><span><span class="zh">刷新网页后账单记录不丢失（加分）</span><span class="en en-block">Saves data after page reload</span></span></label></li>
+            <li><label><input type="checkbox" data-save="q2_b1" /><span><span class="zh">记下赚的钱 (+) 和花的钱 (-)</span><span class="en en-block">Add money earned (+) and spent (-)</span></span></label></li>
+            <li><label><input type="checkbox" data-save="q2_b2" /><span><span class="zh">顶部自动算出还剩多少钱 ($)</span><span class="en en-block">Auto-calculates live balance ($)</span></span></label></li>
+            <li><label><input type="checkbox" data-save="q2_b3" /><span><span class="zh">列出每一笔记录，还能删掉写错的</span><span class="en en-block">History list with a delete button</span></span></label></li>
+            <li><label><input type="checkbox" data-save="q2_b4" /><span><span class="zh">刷新网页后记录还在（加分）</span><span class="en en-block">Saves data after page reload (bonus)</span></span></label></li>
           </ul>
         </div>
       </div>
@@ -557,8 +557,8 @@
         </div>
         <div id="q3_1_body" class="ticket-body hidden">
           <p>
-            <span class="zh"><strong>练习 A：</strong>增加难度切换按钮——“简单(3×2)”和“普通(4×3)”！<br /><strong>练习 B：</strong>增加一个“存钱目标进度条”（比如目标存 100 元买乐高，显示已完成百分之几）！</span>
-            <span class="en en-block"><strong>Practice A:</strong> Add difficulty toggle: "Easy (3x2)" and "Normal (4x3)"!<br /><strong>Practice B:</strong> Add a "Savings Goal Progress Bar" (e.g. Goal: ¥100 for LEGO, showing % complete)!</span>
+            <span class="zh"><strong>练习 A：</strong>加一个难度切换——“简单 (3×2)” 和 “普通 (4×3)”！<br /><strong>练习 B：</strong>加一个“存钱进度条”（比如目标存 $50 买乐高，显示已经存了百分之几）！</span>
+            <span class="en en-block"><strong>Practice A:</strong> Add a difficulty toggle: "Easy (3x2)" and "Normal (4x3)"!<br /><strong>Practice B:</strong> Add a "Savings Goal Bar" (e.g., Goal: $50 for LEGO, showing % saved)!</span>
           </p>
           <div class="score-bar">
             <div class="score-bar-label">👩‍🏫 <span class="zh">老师打分</span><span class="en">Teacher Score</span></div>
@@ -794,25 +794,26 @@
     const MCQS = [
       {
         id: "r1",
-        zhQ: "1. 想让 AI 做一个“成语接龙小游戏”，哪句提示词最容易一次做对？",
-        enQ: "1. Which prompt makes AI build a 'Word Chain' game right on the first try?",
+        zhQ: "1. 想让 AI 做一个“投篮小游戏”，哪句提示词最容易一次做对？",
+        enQ: "1. Which prompt makes AI build a 'Basketball Shootout' game right on the first try?",
         answer: "D",
-        zhExp: "说清出题规则、时间限制、得分方式和提示功能，AI 就能精准做好！",
-        enExp: "Clear rules, timer, scoring, and hint button help AI nail it first try!",
+        zhExp: "说清怎么投篮、倒计时多久、投进得几分、什么画风，AI 就能一次做好！",
+        enExp: "Clear controls, timer, scoring, and art style help AI nail it first try!",
         svg: `<svg viewBox="0 0 460 94" fill="none">
           <rect width="460" height="94" rx="12" fill="#fff7ed"/>
-          <rect x="20" y="24" width="108" height="46" rx="10" fill="#ea580c"/><text x="74" y="52" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">一马当先</text>
-          <text x="144" y="52" text-anchor="middle" fill="#ea580c" font-size="18" font-weight="bold">→</text>
-          <rect x="160" y="24" width="108" height="46" rx="10" fill="#f59e0b"/><text x="214" y="52" text-anchor="middle" fill="#fff" font-size="14" font-weight="bold">先发制人</text>
-          <rect x="288" y="22" width="150" height="50" rx="10" fill="#fff" stroke="#fdba74"/>
-          <text x="363" y="43" text-anchor="middle" fill="#9a3412" font-size="11.5" font-weight="bold">⏱️ 每题15秒 · 答对+10</text>
-          <text x="363" y="62" text-anchor="middle" fill="#c2410c" font-size="11.5">💡 带 3 次提示机会</text>
+          <circle cx="88" cy="54" r="18" fill="#ea580c"/><path d="M70 54 L106 54 M88 36 L88 72" stroke="#7c2d12" stroke-width="2"/>
+          <path d="M112 42 Q158 10 200 44" stroke="#f59e0b" stroke-width="3" stroke-dasharray="5 4" fill="none"/>
+          <rect x="205" y="24" width="12" height="36" rx="3" fill="#64748b"/>
+          <line x1="186" y1="46" x2="210" y2="46" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
+          <rect x="250" y="20" width="190" height="54" rx="10" fill="#fff" stroke="#fdba74"/>
+          <text x="345" y="42" text-anchor="middle" fill="#9a3412" font-size="11.5" font-weight="bold">🏀 Click / Space to Shoot</text>
+          <text x="345" y="62" text-anchor="middle" fill="#c2410c" font-size="11.5">⏱️ 30s Timer · +2 pts/basket</text>
         </svg>`,
         options: [
-          { k: "A", zh: "帮我做一个成语游戏。", en: "Make a word game." },
-          { k: "B", zh: "随便写一个好玩的语文代码。", en: "Write some fun language code." },
-          { k: "C", zh: "给我列出 10000 个成语。", en: "List 10,000 idioms." },
-          { k: "D", zh: "网页成语接龙：电脑出上句，我输入接龙，每题15秒，答对+10分，带3次提示按钮。", en: "Web Word Chain: AI gives a word, I reply in 15s, +10 pts, with 3 hint buttons." }
+          { k: "A", zh: "帮我做一个篮球游戏。", en: "Make a basketball game." },
+          { k: "B", zh: "随便写一个好玩的体育代码。", en: "Write some fun sports code." },
+          { k: "C", zh: "给我讲讲 NBA 规则。", en: "Explain NBA rules to me." },
+          { k: "D", zh: "网页投篮游戏：点鼠标或按空格投篮，30秒倒计时，投进+2分，卡通球场风。", en: "Web basketball shootout: click or press Space to shoot, 30s timer, +2 pts per basket, cartoon court." }
         ]
       },
       {
@@ -824,14 +825,14 @@
         enExp: "Get the core 'press keys to play notes' working first, then add extras!",
         svg: `<svg viewBox="0 0 460 94" fill="none">
           <rect width="460" height="94" rx="12" fill="#f0f9ff"/>
-          <rect x="24" y="22" width="116" height="50" rx="10" fill="#0284c7"/><text x="82" y="52" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">1️⃣ 琴键发声 🎹</text>
+          <rect x="24" y="22" width="116" height="50" rx="10" fill="#0284c7"/><text x="82" y="52" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="bold">1️⃣ Piano Keys 🎹</text>
           <text x="156" y="52" text-anchor="middle" fill="#0284c7" font-size="16" font-weight="bold">→</text>
-          <rect x="172" y="22" width="102" height="50" rx="10" fill="#0ea5e9"/><text x="223" y="52" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">2️⃣ 录音回放</text>
+          <rect x="172" y="22" width="102" height="50" rx="10" fill="#0ea5e9"/><text x="223" y="52" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="bold">2️⃣ Record 🎙️</text>
           <text x="290" y="52" text-anchor="middle" fill="#0ea5e9" font-size="16" font-weight="bold">→</text>
-          <rect x="306" y="22" width="130" height="50" rx="10" fill="#f59e0b"/><text x="371" y="52" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">3️⃣ 换乐器 & 分享</text>
+          <rect x="306" y="22" width="130" height="50" rx="10" fill="#f59e0b"/><text x="371" y="52" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="bold">3️⃣ Sounds & Share</text>
         </svg>`,
         options: [
-          { k: "A", zh: "先把分享给微信好友的按钮做好。", en: "Build the Share button first." },
+          { k: "A", zh: "先把发链接分享给同学的按钮做好。", en: "Build the Share Link button first." },
           { k: "B", zh: "先做 8 个琴键点按能发出 Do~Do 的声音，测好了再加录音和换乐器。", en: "Build 8 clickable piano keys that play notes first, then add recording & instruments." },
           { k: "C", zh: "一口气把所有 4 个大功能全写进一句话。", en: "Put all 4 big features in one giant prompt." },
           { k: "D", zh: "先画 20 个乐器图标。", en: "Draw 20 instrument icons first." }
@@ -873,13 +874,13 @@
         svg: `<svg viewBox="0 0 460 92" fill="none">
           <rect width="460" height="92" rx="12" fill="#fffbeb"/>
           <rect x="26" y="16" width="150" height="60" rx="8" fill="#fee2e2"/>
-          <text x="101" y="34" text-anchor="middle" fill="#991b1b" font-size="10">晴25°风3级湿度60%</text>
-          <text x="101" y="48" text-anchor="middle" fill="#991b1b" font-size="10">紫外线强穿短袖带伞</text>
-          <text x="101" y="64" text-anchor="middle" fill="#b91c1c" font-size="11" font-weight="bold">❌ 全挤一起</text>
+          <text x="101" y="34" text-anchor="middle" fill="#991b1b" font-size="10">Sunny75°FWind5mph</text>
+          <text x="101" y="48" text-anchor="middle" fill="#991b1b" font-size="10">Humidity60%WearHat</text>
+          <text x="101" y="64" text-anchor="middle" fill="#b91c1c" font-size="11" font-weight="bold">❌ Too Crowded</text>
           <text x="220" y="52" text-anchor="middle" fill="#d97706" font-size="20" font-weight="bold">➜</text>
           <rect x="260" y="12" width="174" height="68" rx="12" fill="#fff" stroke="#38bdf8" stroke-width="2"/>
-          <text x="347" y="40" text-anchor="middle" fill="#0284c7" font-size="20" font-weight="bold">☀️ 25°C</text>
-          <text x="347" y="64" text-anchor="middle" fill="#475569" font-size="11">💨 微风  ·  💧 60%  ·  ✅ 清爽</text>
+          <text x="347" y="40" text-anchor="middle" fill="#0284c7" font-size="20" font-weight="bold">☀️ 75°F</text>
+          <text x="347" y="64" text-anchor="middle" fill="#475569" font-size="11">💨 5mph · 💧 60% · ✅ Clean</text>
         </svg>`,
         options: [
           { k: "A", zh: "原话发给 AI：“我爸爸说太挤了。”", en: "Say: 'Dad says it is crowded.'" },
@@ -946,9 +947,9 @@
           <rect x="308" y="20" width="130" height="50" rx="10" fill="#fff" stroke="#fdba74"/><text x="373" y="50" text-anchor="middle" fill="#9a3412" font-size="12" font-weight="bold">🗑️ 测删除算余额</text>
         </svg>`,
         options: [
-          { k: "A", zh: "只记一笔 +10 元就结束测试。", en: "Test only one +¥10 entry." },
+          { k: "A", zh: "只记一笔 +$10 就结束测试。", en: "Test only one +$10 entry." },
           { k: "B", zh: "看一眼标题就交差。", en: "Only check the title." },
-          { k: "C", zh: "测试收入/支出计算、不填金额点添加、以及删掉一条后余额有没有跟着变。", en: "Test income/expense math, empty amount submit, and balance after deleting an item." },
+          { k: "C", zh: "测试加钱/花钱计算、不填数字点添加、以及删掉一条后余额有没有跟着变。", en: "Test add/spend math, empty amount submit, and balance after deleting an item." },
           { k: "D", zh: "不测试，相信 AI 算数不会错。", en: "Skip testing—trust AI's math." }
         ]
       },
@@ -1001,23 +1002,23 @@
       },
       {
         id: "r10",
-        zhQ: "10. 要 AI 做“12 生肖翻翻卡”，它只写了鼠、牛、虎 3 个，后面写 <code>// 其余 9 个同理</code>，你应该？",
-        enQ: "10. You asked for '12 Zodiac Cards', AI wrote 3 + <code>// remaining 9 similar</code>. What now?",
+        zhQ: "10. 要 AI 做“太阳系 8 大行星翻翻卡”，它只写了水星、金星、地球 3 张，后面写 <code>// remaining 5 planets similar...</code>，你应该？",
+        enQ: "10. You asked for '8 Solar System Planet Cards', AI wrote 3 + <code>// remaining 5 similar...</code>. What now?",
         answer: "C",
-        zhExp: "一眼识破 AI 偷懒，要求它把 12 个生肖全部完整写出来！",
-        enExp: "Spot AI cutting corners and demand all 12 zodiac cards written out completely!",
+        zhExp: "一眼识破 AI 偷懒，要求它把 8 大行星全部完整写出来！",
+        enExp: "Spot AI cutting corners and demand all 8 planet cards written out completely!",
         svg: `<svg viewBox="0 0 460 90" fill="none">
           <rect width="460" height="90" rx="12" fill="#fefce8"/>
-          <rect x="24" y="14" width="265" height="62" rx="10" fill="#0f172a"/>
-          <text x="38" y="36" fill="#4ade80" font-size="12" font-family="monospace">🐭鼠 · 🐮牛 · 🐯虎  ✓</text>
-          <text x="38" y="58" fill="#fbbf24" font-size="12" font-family="monospace">// 其余 9 个生肖同理...</text>
-          <text x="374" y="52" text-anchor="middle" fill="#b45309" font-size="13" font-weight="bold">🚨 抓到省略!</text>
+          <rect x="24" y="14" width="275" height="62" rx="10" fill="#0f172a"/>
+          <text x="38" y="36" fill="#4ade80" font-size="12" font-family="monospace">Mercury · Venus · Earth  ✓</text>
+          <text x="38" y="58" fill="#fbbf24" font-size="11.5" font-family="monospace">// remaining 5 planets omitted...</text>
+          <text x="378" y="52" text-anchor="middle" fill="#b45309" font-size="12.5" font-weight="bold">🚨 AI Shortcut!</text>
         </svg>`,
         options: [
-          { k: "A", zh: "算了，认识 3 个生肖也行。", en: "3 zodiacs is fine." },
+          { k: "A", zh: "算了，只看 3 颗行星也行。", en: "3 planets is fine." },
           { k: "B", zh: "删掉注释假装完整了。", en: "Delete the comment." },
-          { k: "C", zh: "告诉 AI：“请把全部 12 个生肖的卡片数据完整写出来，不要省略。”", en: "Tell AI: 'Write all 12 zodiac cards completely—do not omit any!'" },
-          { k: "D", zh: "以为网页装不下 12 张卡片。", en: "Think websites can't hold 12 cards." }
+          { k: "C", zh: "告诉 AI：“请把全部 8 颗行星的卡片完整写出来，不要省略。”", en: "Tell AI: 'Write all 8 planet cards completely—do not omit any!'" },
+          { k: "D", zh: "以为网页装不下 8 张卡片。", en: "Think websites can't hold 8 cards." }
         ]
       }
     ];
