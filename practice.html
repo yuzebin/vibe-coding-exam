@@ -358,7 +358,7 @@
         </button>
 
         <div class="score-chip">
-          <span class="zh">练习分 </span><span id="liveScore">0</span> / 100
+          <span id="liveGrade" style="margin-right:4px;">—</span>· <span id="liveScore">0</span>/100
         </div>
 
         <a class="switch-exam-btn" href="./index.html">
@@ -750,6 +750,7 @@
     <section id="stage-5" class="stage-panel">
       <div class="report-hero">
         <div>
+          <div id="practiceLevelPill" style="display:inline-block;background:rgba(255,255,255,0.22);border:1px solid rgba(255,255,255,0.38);padding:5px 14px;border-radius:999px;font-weight:800;font-size:13.5px;margin-bottom:8px;">🌱 1 · Beginning</div>
           <h2 style="font-size: 26px; margin-bottom: 6px;">
             🌱 <span class="zh">热身练习完成！</span><span class="en">Practice Complete!</span>
           </h2>
@@ -758,8 +759,11 @@
             <span class="en en-block">Now that you know the flow, click the blue button below to start the real exam!</span>
           </p>
         </div>
-        <div class="report-score-big">
-          <span id="reportTotalScore" style="font-size: 54px; opacity: 1;">0</span><span> / 100</span>
+        <div style="text-align:right;">
+          <div id="reportLetterGrade" style="font-size: 56px; font-weight: 900; line-height: 1; color: #fef08a;">—</div>
+          <div style="font-size: 18px; font-weight: 700; margin-top: 4px; opacity: 0.92;">
+            <span id="reportTotalScore">0</span> / 100 pts
+          </div>
         </div>
       </div>
 
@@ -801,15 +805,16 @@
   </main>
 
   <script>
-    const STORAGE_KEY = "vibe_coding_practice_v1";
+    const STORAGE_KEY = "vibe_coding_practice_v2";
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
 
+    // Balanced answer key: C, A, D, B, C, A, D, B, A, D (A:3, B:2, C:2, D:3)
     const MCQS = [
       {
         id: "p1",
         zhQ: "1. 想让 AI 做一个“打地鼠网页游戏”，哪句开场提示词最棒？",
         enQ: "1. Which opening prompt is best for a 'Whack-a-Mole' web game?",
-        answer: "B",
+        answer: "C",
         zhExp: "说清格子布局、操作方式、倒计时和计分规则，AI 一次就能做出好玩版本！",
         enExp: "Clear grid, controls, timer, and scoring let AI nail it on the first try!",
         svg: `<svg viewBox="0 0 460 96" fill="none">
@@ -822,8 +827,8 @@
         </svg>`,
         options: [
           { k: "A", zh: "帮我做个打地鼠，要好玩！", en: "Make a fun Whack-a-Mole!" },
-          { k: "B", zh: "网页打地鼠：3×3洞口，鼠标点中地鼠+1分，30秒倒计时，可爱画风。", en: "Web Whack-a-Mole: 3x3 holes, click mole +1 pt, 30s timer, cute style." },
-          { k: "C", zh: "给我写一个地鼠的代码。", en: "Write mole code." },
+          { k: "B", zh: "给我写一个地鼠的代码。", en: "Write mole code." },
+          { k: "C", zh: "网页打地鼠：3×3洞口，鼠标点中地鼠+1分，30秒倒计时，可爱画风。", en: "Web Whack-a-Mole: 3x3 holes, click mole +1 pt, 30s timer, cute style." },
           { k: "D", zh: "随便做一个动物游戏吧。", en: "Make any random animal game." }
         ]
       },
@@ -831,7 +836,7 @@
         id: "p2",
         zhQ: "2. 要做“背单词神器（背词+错题本+养宠物+每日打卡）”，第一步先让 AI 做什么？",
         enQ: "2. Building a 'Vocab App (quiz + mistake book + pet + daily streak)'—what's Step 1?",
-        answer: "B",
+        answer: "A",
         zhExp: "先把最核心的“出题 + 判断对错”跑通，再一步步加错题本、宠物和打卡！",
         enExp: "Get the core 'show word + check answer' working first, then layer extras!",
         svg: `<svg viewBox="0 0 460 94" fill="none">
@@ -843,8 +848,8 @@
           <rect x="286" y="24" width="150" height="46" rx="10" fill="#f59e0b"/><text x="361" y="52" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">3️⃣ 宠物 & 打卡</text>
         </svg>`,
         options: [
-          { k: "A", zh: "先把宠物画得超精致，背单词以后再加。", en: "Draw the pet first, add vocab later." },
-          { k: "B", zh: "先做最核心的“显示单词 + 答题判对错”，好用后再一步步加功能。", en: "Build core 'show word + check answer' first, then add features step by step." },
+          { k: "A", zh: "先做最核心的“显示单词 + 答题判对错”，好用后再一步步加功能。", en: "Build core 'show word + check answer' first, then add features step by step." },
+          { k: "B", zh: "先把宠物画得超精致，背单词以后再加。", en: "Draw the pet first, add vocab later." },
           { k: "C", zh: "一口气把 4 个大模块全写进一句话。", en: "Put all 4 big modules in one prompt." },
           { k: "D", zh: "先做登录注册页面。", en: "Build a login screen first." }
         ]
@@ -853,7 +858,7 @@
         id: "p3",
         zhQ: "3. 试玩跑酷游戏时，按空格跳起来，小人却往地下掉！怎么告诉 AI 修得最快？",
         enQ: "3. Pressing Space to jump makes your character fall down instead! How do you tell AI?",
-        answer: "C",
+        answer: "D",
         zhExp: "说清“按了什么键 → 应该怎样 → 实际怎样”，AI 立刻就能找到写反的正负号！",
         enExp: "State 'what I pressed → expected → actual' so AI spots the flipped sign fast!",
         svg: `<svg viewBox="0 0 460 96" fill="none">
@@ -871,8 +876,8 @@
         options: [
           { k: "A", zh: "发一句：“游戏坏了。”", en: "Say: 'Game is broken.'" },
           { k: "B", zh: "发一句：“重新帮我做一个别的游戏。”", en: "Say: 'Make a different game.'" },
-          { k: "C", zh: "告诉 AI：“按空格应该向上跳，现在反而往下掉，请只修跳跃方向。”", en: "Say: 'Space should jump UP, but it falls DOWN. Please fix jump direction only.'" },
-          { k: "D", zh: "把键盘倒过来用。", en: "Flip the keyboard upside down." }
+          { k: "C", zh: "把键盘倒过来用。", en: "Flip the keyboard upside down." },
+          { k: "D", zh: "告诉 AI：“按空格应该向上跳，现在反而往下掉，请只修跳跃方向。”", en: "Say: 'Space should jump UP, but it falls DOWN. Please fix jump direction only.'" }
         ]
       },
       {
@@ -901,7 +906,7 @@
         id: "p5",
         zhQ: "5. 想给画板加“彩虹画笔”，怎么防止 AI 把原来的“橡皮擦”和“保存图片”弄丢？",
         enQ: "5. Adding a 'Rainbow Brush' to a drawing app—how do you protect 'Eraser' & 'Save'?",
-        answer: "B",
+        answer: "C",
         zhExp: "提前叮嘱 AI 保留哪些老功能，改完自己再点一遍确认！",
         enExp: "Tell AI which existing buttons to keep, and verify them after the edit!",
         svg: `<svg viewBox="0 0 460 94" fill="none">
@@ -914,8 +919,8 @@
         </svg>`,
         options: [
           { k: "A", zh: "只发两个字：“彩虹”。", en: "Send: 'Rainbow'." },
-          { k: "B", zh: "明确写：“只加彩虹画笔按钮，保留原来的橡皮擦和保存图片功能。”", en: "Say: 'Only add Rainbow Brush—keep existing Eraser and Save buttons.'" },
-          { k: "C", zh: "把旧代码全删掉重写。", en: "Delete everything and start over." },
+          { k: "B", zh: "把旧代码全删掉重写。", en: "Delete everything and start over." },
+          { k: "C", zh: "明确写：“只加彩虹画笔按钮，保留原来的橡皮擦和保存图片功能。”", en: "Say: 'Only add Rainbow Brush—keep existing Eraser and Save buttons.'" },
           { k: "D", zh: "不管它，丢了就算了。", en: "Ignore it if they disappear." }
         ]
       },
@@ -923,7 +928,7 @@
         id: "p6",
         zhQ: "6. 让 AI 换完背景色后，页面按钮突然全歪了、点不了！最稳妥的办法是？",
         enQ: "6. After a background color edit, all buttons broke and won't click! Best move?",
-        answer: "B",
+        answer: "A",
         zhExp: "遇到改崩了，先撤回/回退到上一个正常版本，再小步精准改！",
         enExp: "Undo/rollback to the last working version first, then make a clean targeted edit!",
         svg: `<svg viewBox="0 0 460 92" fill="none">
@@ -935,8 +940,8 @@
           <text x="360" y="51" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="bold">💥 按钮全歪了</text>
         </svg>`,
         options: [
-          { k: "A", zh: "乱点鼠标 100 下。", en: "Click randomly 100 times." },
-          { k: "B", zh: "回退到刚才正常的版本，再只让 AI 改背景颜色不动按钮样式。", en: "Rollback to the working version, then change ONLY the background color." },
+          { k: "A", zh: "回退到刚才正常的版本，再只让 AI 改背景颜色不动按钮样式。", en: "Rollback to the working version, then change ONLY the background color." },
+          { k: "B", zh: "乱点鼠标 100 下。", en: "Click randomly 100 times." },
           { k: "C", zh: "把电脑关机重启。", en: "Restart the computer." },
           { k: "D", zh: "再让 AI 顺便加 5 个新功能。", en: "Ask AI to add 5 more features." }
         ]
@@ -945,7 +950,7 @@
         id: "p7",
         zhQ: "7. AI 做完“乘法口算挑战”说“没问题了！”，你最应该先测哪件事？",
         enQ: "7. AI finishes your 'Multiplication Quiz' and says 'Done!' What should you test first?",
-        answer: "B",
+        answer: "D",
         zhExp: "测试正常答题 + 故意答错 + 不输入直接点提交，才能把隐藏小坑都揪出来！",
         enExp: "Test right answers, wrong answers, AND submitting an empty box!",
         svg: `<svg viewBox="0 0 460 90" fill="none">
@@ -956,9 +961,9 @@
         </svg>`,
         options: [
           { k: "A", zh: "看一眼界面颜色就交卷。", en: "Glance at the colors and stop." },
-          { k: "B", zh: "测试答对、答错、空着不填点提交、以及重玩一局是否都正常。", en: "Test right answer, wrong answer, empty submit, and Play Again." },
-          { k: "C", zh: "只测第一道题答对就行。", en: "Only test question #1." },
-          { k: "D", zh: "问 AI “你确定没 Bug 吗？”。", en: "Just ask AI 'Are you sure?'" }
+          { k: "B", zh: "只测第一道题答对就行。", en: "Only test question #1." },
+          { k: "C", zh: "问 AI “你确定没 Bug 吗？”。", en: "Just ask AI 'Are you sure?'" },
+          { k: "D", zh: "测试答对、答错、空着不填点提交、以及重玩一局是否都正常。", en: "Test right answer, wrong answer, empty submit, and Play Again." }
         ]
       },
       {
@@ -988,7 +993,7 @@
         id: "p9",
         zhQ: "9. 代码里写着 <code>const MAX_LIVES = 3;</code>，你想改成 5 条命，最省事的做法是？",
         enQ: "9. Code says <code>const MAX_LIVES = 3;</code>. You want 5 lives. What's easiest?",
-        answer: "B",
+        answer: "A",
         zhExp: "简单的数字常量自己搜出来改成 5，3 秒搞定还绝对不会改坏别的代码！",
         enExp: "Find and change a simple constant yourself in 3 seconds with zero risk!",
         svg: `<svg viewBox="0 0 460 88" fill="none">
@@ -1000,8 +1005,8 @@
           <text x="372" y="50" text-anchor="middle" fill="#94a3b8" font-size="12">Ctrl/Cmd + F</text>
         </svg>`,
         options: [
-          { k: "A", zh: "让 AI 把整个项目全部重写一遍。", en: "Rewrite the whole project with AI." },
-          { k: "B", zh: "用 Ctrl/Cmd + F 找到 MAX_LIVES，手动把 3 改成 5 保存。", en: "Use Ctrl/Cmd + F to find MAX_LIVES and change 3 to 5 yourself." },
+          { k: "A", zh: "用 Ctrl/Cmd + F 找到 MAX_LIVES，手动把 3 改成 5 保存。", en: "Use Ctrl/Cmd + F to find MAX_LIVES and change 3 to 5 yourself." },
+          { k: "B", zh: "让 AI 把整个项目全部重写一遍。", en: "Rewrite the whole project with AI." },
           { k: "C", zh: "在屏幕上多画两颗爱心。", en: "Draw 2 hearts on the screen." },
           { k: "D", zh: "算了，3 条命也行。", en: "Give up and keep 3 lives." }
         ]
@@ -1010,7 +1015,7 @@
         id: "p10",
         zhQ: "10. 要 AI 做“5 关迷宫游戏”，它只做了第 1 关，后面写 <code>// 第2~5关请自行补充</code>，怎么办？",
         enQ: "10. You asked for a '5-level maze', AI built Level 1 + <code>// add levels 2-5 yourself</code>. What now?",
-        answer: "B",
+        answer: "D",
         zhExp: "别被 AI 敷衍过去！直接让它把第 2~5 关完整补齐并且每关难度递增。",
         enExp: "Don't accept lazy shortcuts—tell AI to build all 5 complete levels!",
         svg: `<svg viewBox="0 0 460 90" fill="none">
@@ -1022,9 +1027,9 @@
         </svg>`,
         options: [
           { k: "A", zh: "只能玩第 1 关算了。", en: "Just play Level 1." },
-          { k: "B", zh: "直接告诉 AI：“请把第 2 到第 5 关的完整迷宫代码全部补齐，不要省略。”", en: "Tell AI: 'Write complete code for Levels 2–5—do not skip them.'" },
-          { k: "C", zh: "以为网页最多只能做 1 关。", en: "Think websites can only have 1 level." },
-          { k: "D", zh: "把那行注释删掉。", en: "Delete the comment." }
+          { k: "B", zh: "以为网页最多只能做 1 关。", en: "Think websites can only have 1 level." },
+          { k: "C", zh: "把那行注释删掉。", en: "Delete the comment." },
+          { k: "D", zh: "直接告诉 AI：“请把第 2 到第 5 关的完整迷宫代码全部补齐，不要省略。”", en: "Tell AI: 'Write complete code for Levels 2–5—do not skip them.'" }
         ]
       }
     ];
@@ -1176,8 +1181,25 @@
         stageSums[Number(input.dataset.stageGroup)] += Number(input.value) || 0;
       });
       const total = stageSums[1] + stageSums[2] + stageSums[3] + stageSums[4];
+      function getUSGrade(s) {
+        if (s >= 97) return { letter: "A+", pill: "🚀 4 · Exceeding Standards (超越标准)" };
+        if (s >= 93) return { letter: "A",  pill: "🚀 4 · Exceeding Standards (超越标准)" };
+        if (s >= 90) return { letter: "A-", pill: "🚀 4 · Exceeding Standards (超越标准)" };
+        if (s >= 87) return { letter: "B+", pill: "🎯 3 · Meeting Standards (达到标准)" };
+        if (s >= 83) return { letter: "B",  pill: "🎯 3 · Meeting Standards (达到标准)" };
+        if (s >= 80) return { letter: "B-", pill: "🎯 3 · Meeting Standards (达到标准)" };
+        if (s >= 77) return { letter: "C+", pill: "💬 2 · Approaching Standards (接近标准)" };
+        if (s >= 73) return { letter: "C",  pill: "💬 2 · Approaching Standards (接近标准)" };
+        if (s >= 70) return { letter: "C-", pill: "💬 2 · Approaching Standards (接近标准)" };
+        if (s >= 60) return { letter: "D",  pill: "🌱 1 · Beginning (起步成长)" };
+        return { letter: "N", pill: "🌱 1 · Beginning / Needs Practice (继续热身)" };
+      }
+      const g = getUSGrade(total);
       document.getElementById("liveScore").textContent = total;
+      document.getElementById("liveGrade").textContent = total > 0 ? g.letter : "—";
       document.getElementById("reportTotalScore").textContent = total;
+      document.getElementById("reportLetterGrade").textContent = g.letter;
+      document.getElementById("practiceLevelPill").textContent = g.pill;
 
       const names = {
         1: "🧠 热身第1关：选择题 | Practice Quiz",

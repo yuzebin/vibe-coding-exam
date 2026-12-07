@@ -443,7 +443,7 @@
         </a>
 
         <div class="score-chip">
-          <span class="zh">总分 </span><span id="liveScore">0</span> / 100
+          <span id="liveGrade" style="margin-right:4px;">—</span>· <span id="liveScore">0</span>/100
         </div>
       </div>
     </div>
@@ -935,16 +935,19 @@ score += 10; // 原代码误写为 score -= 10;</pre>
     <section id="stage-5" class="stage-panel">
       <div class="report-hero">
         <div>
-          <div id="reportLevelPill" class="level-pill">L1 许愿型玩家 · Wishful Prompter</div>
+          <div id="reportLevelPill" class="level-pill">Level 1 · Beginning (起步阶段)</div>
           <h2 style="font-size: 26px; margin-bottom: 6px;">
             <span id="reportStudentName">小创作者</span> ·
-            <span class="zh">能力评估报告</span>
-            <span class="en">Assessment Report</span>
+            <span class="zh">美式能力评估报告</span>
+            <span class="en">US-Standard Report Card</span>
           </h2>
           <p id="reportAdvice" style="opacity: 0.94; font-size: 14px; max-width: 560px;"></p>
         </div>
-        <div class="report-score-big">
-          <span id="reportTotalScore" style="font-size: 54px; opacity: 1;">0</span><span> / 100</span>
+        <div style="text-align:right;">
+          <div id="reportLetterGrade" style="font-size: 56px; font-weight: 900; line-height: 1; color: #fef08a;">—</div>
+          <div style="font-size: 18px; font-weight: 700; margin-top: 4px; opacity: 0.92;">
+            <span id="reportTotalScore">0</span> / 100 pts
+          </div>
         </div>
       </div>
 
@@ -990,35 +993,40 @@ score += 10; // 原代码误写为 score -= 10;</pre>
       </div>
 
       <div class="task-card">
-        <h3 style="font-size: 17px; margin-bottom: 8px;">🧭 <span class="zh">段位对照表</span><span class="en">Level Rubric</span></h3>
+        <h3 style="font-size: 17px; margin-bottom: 8px;">🧭 <span class="zh">美式评分对照表（字母等级 + 美西小学 1–4 标准评级）</span><span class="en">US Grading Rubric (Letter Grade + Standards 1–4)</span></h3>
         <table class="rubric-table">
           <thead>
             <tr>
-              <th><span class="zh">分数</span><span class="en">Score</span></th>
-              <th><span class="zh">段位</span><span class="en">Level</span></th>
-              <th><span class="zh">下阶段重点培养</span><span class="en">Next Steps</span></th>
+              <th><span class="zh">美式等级</span><span class="en">Grade</span></th>
+              <th><span class="zh">分数段</span><span class="en">Score</span></th>
+              <th><span class="zh">美西标准评级</span><span class="en">Standards Level</span></th>
+              <th><span class="zh">下阶段成长建议</span><span class="en">Next Steps</span></th>
             </tr>
           </thead>
           <tbody>
-            <tr data-level="L1">
-              <td>&lt; 60</td>
-              <td>🌱 <strong>L1 许愿型玩家</strong><br />Wishful Prompter</td>
-              <td><span class="zh">练习结构化写需求，养成改完自测习惯。</span><span class="en en-block">Practice clear specs & self-testing.</span></td>
+            <tr data-level="4">
+              <td><strong>A+ / A / A-</strong></td>
+              <td>97–100 / 93–96 / 90–92</td>
+              <td>🚀 <strong>4 · Exceeding Standards</strong><br /><span class="zh">超越标准（独立 AI 小工程师）</span></td>
+              <td><span class="zh">表达清晰、迭代稳健、排错冷静！可做解决真实痛点的完整作品并接触代码读写与 Git。</span><span class="en en-block">Outstanding! Ready for real-world apps, code reading & basic Git.</span></td>
             </tr>
-            <tr data-level="L2">
-              <td>60–75</td>
-              <td>💬 <strong>L2 对话型创作者</strong><br />Conversational Builder</td>
-              <td><span class="zh">训练分步开发、看 F12 报错与版本回退。</span><span class="en en-block">Train step-by-step building, F12 errors & rollbacks.</span></td>
+            <tr data-level="3">
+              <td><strong>B+ / B / B-</strong></td>
+              <td>87–89 / 83–86 / 80–82</td>
+              <td>🎯 <strong>3 · Meeting Standards</strong><br /><span class="zh">达到标准（小小产品经理）</span></td>
+              <td><span class="zh">掌控力很棒！会拆解、会精准报 Bug、敢改参数，下阶段可尝试多文件项目与上线分享。</span><span class="en en-block">Proficient! Next: multi-file projects, persistence & live sharing.</span></td>
             </tr>
-            <tr data-level="L3">
-              <td>76–89</td>
-              <td>🎯 <strong>L3 小小产品经理</strong><br />Junior Product Maker</td>
-              <td><span class="zh">引入多文件结构、数据存储与上线分享。</span><span class="en en-block">Multi-file apps, persistence & live publishing.</span></td>
+            <tr data-level="2">
+              <td><strong>C+ / C / C-</strong></td>
+              <td>77–79 / 73–76 / 70–72</td>
+              <td>💬 <strong>2 · Approaching Standards</strong><br /><span class="zh">接近标准（对话型创作者）</span></td>
+              <td><span class="zh">已经能做出不错的小作品！重点练习分步拆解、清晰描述 Bug 和修改后回退保护。</span><span class="en en-block">Developing well! Focus on step-by-step plans, clear bug reports & rollbacks.</span></td>
             </tr>
-            <tr data-level="L4">
-              <td>90–100</td>
-              <td>🚀 <strong>L4 独立 AI 工程师</strong><br />Independent AI Engineer</td>
-              <td><span class="zh">做解决真实痛点的完整作品，接触代码读写与 Git。</span><span class="en en-block">Real-world projects, code reading/writing & Git.</span></td>
+            <tr data-level="1">
+              <td><strong>D / N</strong></td>
+              <td>60–69 / &lt; 60</td>
+              <td>🌱 <strong>1 · Beginning</strong><br /><span class="zh">起步成长（继续加油）</span></td>
+              <td><span class="zh">练习用“玩法+按键+规则”写清楚提示词，养成每次改完后自己试玩的习惯。</span><span class="en en-block">Practice clear prompts (controls + rules) & self-testing after every edit.</span></td>
             </tr>
           </tbody>
         </table>
@@ -1035,10 +1043,11 @@ score += 10; // 原代码误写为 score -= 10;</pre>
   </main>
 
   <script>
-    const STORAGE_KEY = "vibe_coding_exam_v3";
+    const STORAGE_KEY = "vibe_coding_exam_v4";
     let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
 
     // ---- 10 Visual Multiple-Choice Questions (5 pts each = 50 pts) ----
+    // Balanced answer key: B, C, A, D, A, C, D, B, C, D (A:2, B:2, C:3, D:3)
     const MCQS = [
       {
         id: "q1",
@@ -1068,7 +1077,7 @@ score += 10; // 原代码误写为 score -= 10;</pre>
         id: "q2",
         zhQ: "2. 做“电子宠物大网站（喂食+金币+衣服+榜单）”，怎么安排最稳？",
         enQ: "2. How should you build a big 'Virtual Pet Website' without breaking it?",
-        answer: "B",
+        answer: "C",
         zhExp: "像搭乐高一样分步做：先做核心玩法，再一层层加功能！",
         enExp: "Build like LEGO: core loop first, then stack features step by step!",
         svg: `<svg viewBox="0 0 460 100" fill="none">
@@ -1083,33 +1092,35 @@ score += 10; // 原代码误写为 score -= 10;</pre>
         </svg>`,
         options: [
           { k: "A", zh: "一口气把 20 个功能塞进一句话。", en: "Put all 20 features in one prompt." },
-          { k: "B", zh: "先做“喂食”能玩了，再一步步加金币、衣服和榜单。", en: "Build 'Feeding' first, test it, then add coins, outfits & leaderboard." },
-          { k: "C", zh: "先花半小时挑按钮颜色，功能以后再说。", en: "Spend 30 min picking colors first." },
+          { k: "B", zh: "先花半小时挑按钮颜色，功能以后再说。", en: "Spend 30 min picking colors first." },
+          { k: "C", zh: "先做“喂食”能玩了，再一步步加金币、衣服和榜单。", en: "Build 'Feeding' first, test it, then add coins, outfits & leaderboard." },
           { k: "D", zh: "每加一个功能就全部删掉重做。", en: "Delete everything and restart each time." }
         ]
       },
       {
         id: "q3",
-        zhQ: "3. 点“开始游戏”按钮没反应！怎么找 AI 修得最快？",
-        enQ: "3. The 'Start' button does nothing! What's the fastest way to fix it?",
-        answer: "C",
-        zhExp: "按 F12 看 Console 红色报错发给 AI，就像把体检报告直接给医生！",
-        enExp: "Copying the red F12 Console error gives AI the exact diagnosis!",
-        svg: `<svg viewBox="0 0 460 105" fill="none">
-          <rect width="460" height="105" rx="12" fill="#fef2f2"/>
-          <rect x="24" y="18" width="140" height="70" rx="10" fill="#fff" stroke="#cbd5e1"/>
-          <rect x="48" y="42" width="92" height="26" rx="8" fill="#94a3b8"/>
-          <text x="94" y="59" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">▶ Start (卡住)</text>
-          <text x="190" y="58" text-anchor="middle" font-size="20">🔍</text>
-          <rect x="216" y="18" width="220" height="70" rx="10" fill="#0f172a"/>
-          <text x="230" y="38" fill="#94a3b8" font-size="11" font-weight="bold">F12 Console</text>
-          <rect x="228" y="48" width="196" height="26" rx="6" fill="#450a0a"/>
-          <text x="236" y="65" fill="#f87171" font-size="11" font-family="monospace">❌ ReferenceError: initGmae</text>
+        zhQ: "3. 玩游戏时发现“吃到红苹果分数反而倒扣 10 分”，怎么告诉 AI 修得最快？",
+        enQ: "3. Eating an apple subtracts -10 points instead of adding +10! How do you tell AI?",
+        answer: "A",
+        zhExp: "说清“做了什么 → 应该怎样 → 实际怎样”，AI 一秒就能精准定位问题！",
+        enExp: "State 'what happened → expected → actual' so AI fixes the exact line!",
+        svg: `<svg viewBox="0 0 460 102" fill="none">
+          <rect width="460" height="102" rx="12" fill="#fef2f2"/>
+          <rect x="22" y="20" width="118" height="62" rx="10" fill="#fff" stroke="#cbd5e1"/>
+          <text x="81" y="47" text-anchor="middle" font-size="22">🍎</text>
+          <text x="81" y="70" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="bold">吃到苹果</text>
+          <text x="166" y="56" text-anchor="middle" font-size="18">➜</text>
+          <rect x="192" y="20" width="114" height="62" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
+          <text x="249" y="45" text-anchor="middle" fill="#047857" font-size="12" font-weight="bold">应该 Expected</text>
+          <text x="249" y="68" text-anchor="middle" fill="#059669" font-size="16" font-weight="bold">+10 分 ✅</text>
+          <rect x="322" y="20" width="116" height="62" rx="10" fill="#fee2e2" stroke="#fca5a5"/>
+          <text x="380" y="45" text-anchor="middle" fill="#b91c1c" font-size="12" font-weight="bold">实际 Actual</text>
+          <text x="380" y="68" text-anchor="middle" fill="#dc2626" font-size="16" font-weight="bold">-10 分 ❌</text>
         </svg>`,
         options: [
-          { k: "A", zh: "只发三个字：“坏了，重做！”", en: "Reply: 'Broken, redo it!'" },
-          { k: "B", zh: "骂 AI：“你怎么这么笨？”", en: "Say: 'Why are you so dumb?'" },
-          { k: "C", zh: "按 F12 复制红色报错给 AI，说点开始后报这个错。", en: "Copy the F12 red error to AI and say it happens on Start." },
+          { k: "A", zh: "说清楚：“吃到红苹果应该加 10 分，现在变成了减 10 分，请只修计分逻辑。”", en: "Say: 'Eating an apple should add +10 pts, but it subtracts -10. Fix scoring only.'" },
+          { k: "B", zh: "只发三个字：“坏了，重做！”", en: "Reply: 'Broken, redo it!'" },
+          { k: "C", zh: "责怪 AI：“你怎么这么笨？”", en: "Say: 'Why are you so dumb?'" },
           { k: "D", zh: "关掉电脑明天再试。", en: "Turn off the PC until tomorrow." }
         ]
       },
@@ -1117,7 +1128,7 @@ score += 10; // 原代码误写为 score -= 10;</pre>
         id: "q4",
         zhQ: "4. 朋友说你的游戏“干巴巴的，不够爽”，怎么指挥 AI 改？",
         enQ: "4. A friend says your game feels 'flat and boring.' How do you prompt AI?",
-        answer: "B",
+        answer: "D",
         zhExp: "把模糊感觉拆成具体元素：音效、特效、连击反馈！",
         enExp: "Turn vague feelings into concrete upgrades: SFX, effects, and combos!",
         svg: `<svg viewBox="0 0 460 100" fill="none">
@@ -1132,16 +1143,16 @@ score += 10; // 原代码误写为 score -= 10;</pre>
         </svg>`,
         options: [
           { k: "A", zh: "原话发给 AI：“改得爽一点。”", en: "Copy-paste: 'Make it more exciting.'" },
-          { k: "B", zh: "具体要求：“加得分音效、+10 飘字特效和 3 连击双倍分。”", en: "Specific: 'Add score SFX, +10 popup, and 3x combo bonus.'" },
-          { k: "C", zh: "把所有文字全改成大红色。", en: "Turn every word bright red." },
-          { k: "D", zh: "删掉一半代码让它变短。", en: "Delete half the code." }
+          { k: "B", zh: "把所有文字全改成大红色。", en: "Turn every word bright red." },
+          { k: "C", zh: "删掉一半代码让它变短。", en: "Delete half the code." },
+          { k: "D", zh: "具体要求：“加得分音效、+10 飘字特效和 3 连击双倍分。”", en: "Specific: 'Add score SFX, +10 popup, and 3x combo bonus.'" }
         ]
       },
       {
         id: "q5",
         zhQ: "5. 给贪吃蛇加“护盾道具”，怎么防止 AI 把原来的音效和最高分删掉？",
         enQ: "5. Adding a 'Shield' to Snake—how do you keep AI from deleting SFX & High Score?",
-        answer: "B",
+        answer: "A",
         zhExp: "明确告诉 AI“只加什么、别动什么”，就能保护老功能！",
         enExp: "Clearly state what to add and what NOT to touch!",
         svg: `<svg viewBox="0 0 460 100" fill="none">
@@ -1154,8 +1165,8 @@ score += 10; // 原代码误写为 score -= 10;</pre>
           <text x="377" y="55" text-anchor="middle" fill="#fff" font-size="13" font-weight="bold">⚡ 新护盾道具</text>
         </svg>`,
         options: [
-          { k: "A", zh: "什么都不说，祈祷 AI 不会删。", en: "Say nothing and hope for luck." },
-          { k: "B", zh: "明确叮嘱：“只加护盾，别改原来的音效、最高分和样式。”", en: "Say: 'Only add shield—do NOT change SFX, high score, or styling.'" },
+          { k: "A", zh: "明确叮嘱：“只加护盾，别改原来的音效、最高分和样式。”", en: "Say: 'Only add shield—do NOT change SFX, high score, or styling.'" },
+          { k: "B", zh: "什么都不说，祈祷 AI 不会删。", en: "Say nothing and hope for luck." },
           { k: "C", zh: "删光旧代码让 AI 全部重写。", en: "Delete all old code and rewrite." },
           { k: "D", zh: "只发两个字：“护盾”。", en: "Send one word: 'Shield'." }
         ]
@@ -1164,9 +1175,9 @@ score += 10; // 原代码误写为 score -= 10;</pre>
         id: "q6",
         zhQ: "6. AI 连续改了 5 轮后，网页突然变成一片白屏！最聪明的急救法是？",
         enQ: "6. After 5 edits, the whole webpage turns blank! What's the smartest rescue?",
-        answer: "B",
-        zhExp: "先回退到上一个能用的版本，或看 F12 报错精准修，别盲目乱改！",
-        enExp: "Roll back to the last working version or inspect F12 Console errors!",
+        answer: "C",
+        zhExp: "先回退到上一个能用的版本，再小步精准重改，不要在烂摊子上盲目乱试！",
+        enExp: "Roll back to the last working version first, then redo the edit cleanly!",
         svg: `<svg viewBox="0 0 460 100" fill="none">
           <rect width="460" height="100" rx="12" fill="#f8fafc"/>
           <rect x="32" y="20" width="130" height="60" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
@@ -1180,8 +1191,8 @@ score += 10; // 原代码误写为 score -= 10;</pre>
         </svg>`,
         options: [
           { k: "A", zh: "继续让 AI 盲目乱改 10 次。", en: "Keep asking AI 'fix it' 10 more times." },
-          { k: "B", zh: "回退到上一个能用的备份，或看 F12 报错精准修。", en: "Roll back to last working backup, or fix via F12 error." },
-          { k: "C", zh: "把浏览器卸载重装。", en: "Uninstall the browser." },
+          { k: "B", zh: "把浏览器卸载重装。", en: "Uninstall the browser." },
+          { k: "C", zh: "先撤回/回退到上一个能用的好版本，再小步重新让 AI 改。", en: "Undo/roll back to the last working backup, then re-apply the edit carefully." },
           { k: "D", zh: "把屏幕亮度调到最大。", en: "Turn screen brightness to max." }
         ]
       },
@@ -1189,7 +1200,7 @@ score += 10; // 原代码误写为 score -= 10;</pre>
         id: "q7",
         zhQ: "7. AI 做完“抽签转盘”后自信地说“100% 完美啦！”，你下一步应该？",
         enQ: "7. AI finishes your Spinner and says '100% Perfect!' What do you do next?",
-        answer: "B",
+        answer: "D",
         zhExp: "自己当“小测试员”，专门去点空输入、全抽完、窄窗口这些容易出错的地方！",
         enExp: "Act as a tester—try empty inputs, repeat clicks, and narrow screens!",
         svg: `<svg viewBox="0 0 460 96" fill="none">
@@ -1204,9 +1215,9 @@ score += 10; // 原代码误写为 score -= 10;</pre>
         </svg>`,
         options: [
           { k: "A", zh: "完全相信 AI，直接交作业。", en: "Trust AI and submit immediately." },
-          { k: "B", zh: "亲自测试所有按钮，故意测“空输入”“抽光再点”“拉窄屏幕”。", en: "Test every button + edge cases (empty input, all drawn, narrow screen)." },
-          { k: "C", zh: "只看一眼标题漂不漂亮。", en: "Only check if the title looks pretty." },
-          { k: "D", zh: "等别人来帮我发现问题。", en: "Wait for others to find bugs." }
+          { k: "B", zh: "只看一眼标题漂不漂亮。", en: "Only check if the title looks pretty." },
+          { k: "C", zh: "等别人来帮我发现问题。", en: "Wait for others to find bugs." },
+          { k: "D", zh: "亲自测试所有按钮，故意测“空输入”“抽光再点”“拉窄屏幕”。", en: "Test every button + edge cases (empty input, all drawn, narrow screen)." }
         ]
       },
       {
@@ -1241,7 +1252,7 @@ score += 10; // 原代码误写为 score -= 10;</pre>
         id: "q9",
         zhQ: "9. 代码里有 <code>let time = 30;</code>（30秒），你只想改成 60 秒，最省事的方法是？",
         enQ: "9. Code has <code>let time = 30;</code>. You just want 60s. What's easiest & safest?",
-        answer: "B",
+        answer: "C",
         zhExp: "小数字自己用 Ctrl/Cmd + F 搜出来手改，秒完成还不怕 AI 改乱别处！",
         enExp: "Ctrl/Cmd + F to tweak a simple number yourself is instant and super safe!",
         svg: `<svg viewBox="0 0 460 90" fill="none">
@@ -1257,8 +1268,8 @@ score += 10; // 原代码误写为 score -= 10;</pre>
         </svg>`,
         options: [
           { k: "A", zh: "让 AI 把整个游戏重新生成一遍。", en: "Regenerate the whole game with AI." },
-          { k: "B", zh: "用 Ctrl/Cmd + F 搜 30，自己把 30 改成 60 保存。", en: "Search '30' with Ctrl/Cmd + F and change it to 60 yourself." },
-          { k: "C", zh: "拿便利贴在屏幕上贴一个“60”。", en: "Put a '60' sticky note on the monitor." },
+          { k: "B", zh: "拿便利贴在屏幕上贴一个“60”。", en: "Put a '60' sticky note on the monitor." },
+          { k: "C", zh: "用 Ctrl/Cmd + F 搜 30，自己把 30 改成 60 保存。", en: "Search '30' with Ctrl/Cmd + F and change it to 60 yourself." },
           { k: "D", zh: "放弃修改，一直玩 30 秒版。", en: "Give up and keep 30 seconds." }
         ]
       },
@@ -1266,7 +1277,7 @@ score += 10; // 原代码误写为 score -= 10;</pre>
         id: "q10",
         zhQ: "10. 要 AI 做 10 道数学题，它只写了 2 道，后面写 <code>// 其余省略...</code>，怎么办？",
         enQ: "10. You asked for 10 math questions, AI wrote 2 + <code>// rest omitted...</code>. What now?",
-        answer: "B",
+        answer: "D",
         zhExp: "AI 有时会偷懒省略代码！识破它并要求完整补全，才是真正的小工程师。",
         enExp: "Catch AI taking lazy shortcuts and tell it to write all 10 completely!",
         svg: `<svg viewBox="0 0 460 96" fill="none">
@@ -1280,9 +1291,9 @@ score += 10; // 原代码误写为 score -= 10;</pre>
         </svg>`,
         options: [
           { k: "A", zh: "以为自己电脑坏了。", en: "Think your computer is broken." },
-          { k: "B", zh: "识破 AI 偷懒，告诉它：“请把全部 10 道题完整写出来，不要省略。”", en: "Tell AI: 'Write all 10 questions completely—do not omit any!'" },
-          { k: "C", zh: "算了，2 道题也能玩。", en: "Oh well, 2 questions is enough." },
-          { k: "D", zh: "删掉那行注释假装没看见。", en: "Delete the comment and ignore it." }
+          { k: "B", zh: "算了，2 道题也能玩。", en: "Oh well, 2 questions is enough." },
+          { k: "C", zh: "删掉那行注释假装没看见。", en: "Delete the comment and ignore it." },
+          { k: "D", zh: "识破 AI 偷懒，告诉它：“请把全部 10 道题完整写出来，不要省略。”", en: "Tell AI: 'Write all 10 questions completely—do not omit any!'" }
         ]
       }
     ];
@@ -1493,27 +1504,31 @@ score += 10; // 原代码误写为 score -= 10;</pre>
       });
 
       const total = stageSums[1] + stageSums[2] + stageSums[3] + stageSums[4];
-      document.getElementById("liveScore").textContent = total;
-      document.getElementById("reportTotalScore").textContent = total;
-      document.getElementById("reportStudentName").textContent = (state.studentName || "").trim() || "小创作者 / Student";
-
-      let level = "L1", pill = "🌱 L1 许愿型玩家 · Wishful Prompter";
-      let advice = "练习结构化写需求（玩法+规则+画面），养成每次改完后自己测试的习惯。 / Practice clear prompts & self-testing.";
-      if (total >= 90) {
-        level = "L4"; pill = "🚀 L4 独立 AI 工程师 · Independent AI Engineer";
-        advice = "太棒了！理念扎实、迭代稳健、排错冷静，可以开始做解决真实痛点的完整作品并接触代码读写与 Git！ / Outstanding! Ready for real-world projects & Git.";
-      } else if (total >= 76) {
-        level = "L3"; pill = "🎯 L3 小小产品经理 · Junior Product Maker";
-        advice = "掌控力很强！会拆解、会精准 Debug、敢微调代码，下阶段可以尝试多文件项目、本地存储和上线分享。 / Great control! Next: multi-file apps & live publishing.";
-      } else if (total >= 60) {
-        level = "L2"; pill = "💬 L2 对话型创作者 · Conversational Builder";
-        advice = "能做出不错的小作品！下阶段重点训练分步开发、看懂 F12 报错、版本回退与控制修改范围。 / Solid builder! Next: step-by-step plans, F12 errors & rollbacks.";
+      function getUSGrade(score) {
+        if (score >= 97) return { letter: "A+", level: "4", pill: "🚀 4 · Exceeding Standards (超越标准 · 独立 AI 小工程师)", advice: "超棒的 A+！需求清晰、迭代稳健、排错冷静，可以挑战解决真实痛点的完整作品并接触代码读写与 Git！ / Outstanding A+! Ready for real-world apps & basic Git." };
+        if (score >= 93) return { letter: "A",  level: "4", pill: "🚀 4 · Exceeding Standards (超越标准 · 独立 AI 小工程师)", advice: "非常优秀的 A！思路清晰、掌控力极强，可以开始做更完整的多页面作品并学习基础代码阅读！ / Excellent A! Ready for bigger multi-page projects." };
+        if (score >= 90) return { letter: "A-", level: "4", pill: "🚀 4 · Exceeding Standards (超越标准 · 独立 AI 小工程师)", advice: "出色的 A-！已经超越同龄标准，继续保持分步拆解和防破坏自测的好习惯！ / Great A-! Exceeding standards—keep up the strong engineering habits." };
+        if (score >= 87) return { letter: "B+", level: "3", pill: "🎯 3 · Meeting Standards (达到标准 · 小小产品经理)", advice: "很棒的 B+！离 A 只有一步之遥，下阶段可以挑战多文件项目、本地数据存储和上线分享！ / Strong B+! Almost an A—try data persistence & live sharing next." };
+        if (score >= 83) return { letter: "B",  level: "3", pill: "🎯 3 · Meeting Standards (达到标准 · 小小产品经理)", advice: "扎实的 B！会拆解、会报 Bug、敢微调代码，继续练习让 AI 一次改对不破坏旧功能。 / Solid B! Proficient builder—keep refining scoped prompts." };
+        if (score >= 80) return { letter: "B-", level: "3", pill: "🎯 3 · Meeting Standards (达到标准 · 小小产品经理)", advice: "达到标准的 B-！已经能独立指挥 AI 完成作品，多练习边界测试会更稳！ / Meeting standards (B-)! Practice edge-case testing to level up." };
+        if (score >= 77) return { letter: "C+", level: "2", pill: "💬 2 · Approaching Standards (接近标准 · 对话型创作者)", advice: "进步很快的 C+！重点练习先分步拆解、再动手，改坏时学会及时撤回备份。 / Good C+! Focus on step-by-step plans & safe rollbacks." };
+        if (score >= 73) return { letter: "C",  level: "2", pill: "💬 2 · Approaching Standards (接近标准 · 对话型创作者)", advice: "不错的 C！已经能靠对话做出小作品，试着用“做了什么→应该怎样→实际怎样”精准报 Bug！ / Nice C! Practice clear 3-step bug descriptions." };
+        if (score >= 70) return { letter: "C-", level: "2", pill: "💬 2 · Approaching Standards (接近标准 · 对话型创作者)", advice: "接近标准的 C-！多练一练把模糊想法变成具体指令，下次一定冲上 B！ / Approaching standards (C-)! Practice turning fuzzy ideas into clear specs." };
+        if (score >= 60) return { letter: "D",  level: "1", pill: "🌱 1 · Beginning (起步成长 · 继续加油)", advice: "已经迈出重要一步！建议多练“玩法+按键+规则”四要素写提示词，每次改完亲自试玩。 / Good start! Practice structured prompts & self-testing." };
+        return { letter: "N", level: "1", pill: "🌱 1 · Beginning / Needs Practice (起步热身 · 加油)", advice: "别着急，先去绿色的热身练习卷练熟 10 道选择题和拆解思路，再来挑战会进步飞快！ / No worries! Try the green Practice Quest first—you'll level up fast!" };
       }
 
-      document.getElementById("reportLevelPill").textContent = pill;
-      document.getElementById("reportAdvice").textContent = advice;
+      const g = getUSGrade(total);
+      document.getElementById("liveScore").textContent = total;
+      document.getElementById("liveGrade").textContent = total > 0 ? g.letter : "—";
+      document.getElementById("reportTotalScore").textContent = total;
+      document.getElementById("reportLetterGrade").textContent = g.letter;
+      document.getElementById("reportStudentName").textContent = (state.studentName || "").trim() || "小创作者 / Student";
+
+      document.getElementById("reportLevelPill").textContent = g.pill;
+      document.getElementById("reportAdvice").textContent = g.advice;
       document.querySelectorAll(".rubric-table tbody tr").forEach(tr => {
-        tr.classList.toggle("current-level", tr.dataset.level === level);
+        tr.classList.toggle("current-level", tr.dataset.level === g.level);
       });
 
       const names = {
