@@ -14,14 +14,17 @@ A bilingual, illustrated, interactive **AI Vibe Coding skills assessment** desig
 
 ```text
 vibe-coding-exam/
-├── index.html                  # 正式考试网页（图文闯关 + 自动判分 + 成绩单）
+├── index.html                  # 正式考试网页（美式评分 + 图文闯关 + 自动判分 + 成绩单）
 ├── snake-bug-hunt.html         # 正式考试第 4 关：带 2 个可见暗坑的《霓虹贪吃蛇》
-├── practice.html               # 赛前热身练习卷（全新题目 + 选择题即时解析）
-├── star-catcher-practice.html  # 练习卷第 4 关：带 2 个可见暗坑的《接星星大作战》
+├── practice.html               # 赛前热身练习卷 1（全新题目 + 选择题即时解析）
+├── star-catcher-practice.html  # 练习卷 1 第 4 关：带 2 个可见暗坑的《接星星大作战》
+├── practice2.html              # 赛前冲刺练习卷 2（全新题目 + 美式评分 + 即时解析）
+├── balloon-pop-practice2.html  # 练习卷 2 第 4 关：带 2 个可见暗坑的《戳气球大作战》
 └── README.md                   # 项目说明与考官指南
 ```
 
-- **在线练习卷**：`https://vibe-coding-exam.pages.dev/practice.html`
+- **在线练习卷 1**：`https://vibe-coding-exam.pages.dev/practice.html`
+- **在线练习卷 2**：`https://vibe-coding-exam.pages.dev/practice2.html`
 - **在线正式考试**：`https://vibe-coding-exam.pages.dev/`
 
 ---

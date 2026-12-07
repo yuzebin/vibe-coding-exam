@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>戳气球大作战 | Balloon Pop (Practice 2)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #0ea5e9 0%, #38bdf8 50%, #bae6fd 100%);
+      color: #0f172a;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #e0f2fe;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(14, 165, 233, 0.25);
+      text-align: center;
+      max-width: 460px;
+      width: 100%;
+    }
+    h1 { font-size: 22px; margin-bottom: 12px; color: #0369a1; }
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .stats strong { color: #0284c7; font-size: 15px; }
+    .sound-btn {
+      background: #0284c7; color: #fff; border: none; border-radius: 8px;
+      padding: 5px 10px; cursor: pointer; font-size: 12.5px; font-weight: 700;
+    }
+    .board-wrap {
+      position: relative;
+      display: inline-block;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid #38bdf8;
+    }
+    canvas { display: block; background: linear-gradient(180deg, #e0f2fe, #f8fafc); cursor: crosshair; }
+    .overlay {
+      position: absolute; inset: 0;
+      background: rgba(15, 23, 42, 0.78);
+      color: #fff;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 12px; padding: 20px;
+    }
+    .overlay.hidden { display: none; }
+    .overlay h2 { font-size: 23px; color: #fde047; }
+    .overlay p { font-size: 14px; color: #e2e8f0; line-height: 1.5; }
+    .primary-btn {
+      background: #f97316; color: #fff; border: none; border-radius: 10px;
+      padding: 10px 24px; font-size: 16px; font-weight: 800; cursor: pointer;
+    }
+    .primary-btn:hover { background: #ea580c; }
+    .hint { margin-top: 12px; font-size: 12px; color: #475569; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🎈 戳气球大作战 | Balloon Pop</h1>
+
+    <div class="stats">
+      <div>分数 Score: <strong id="score">0</strong></div>
+      <div>倒计时 Time: <strong id="time">30</strong>s</div>
+      <div>最高 Best: <strong id="best">0</strong></div>
+      <button id="soundBtn" class="sound-btn">🔊 音效开</button>
+    </div>
+
+    <div class="board-wrap">
+      <canvas id="gameCanvas" width="400" height="420"></canvas>
+      <div id="overlay" class="overlay">
+        <h2 id="overlayTitle">准备戳气球！Ready?</h2>
+        <p id="overlayDesc">鼠标点击彩色气球 +10 分，别点黑炸弹 (-10 分)！<br />Click colorful balloons (+10), avoid bombs (-10)!</p>
+        <button id="startBtn" class="primary-btn">开始游戏 / Start</button>
+      </div>
+    </div>
+
+    <p class="hint">30 秒倒计时 · 彩色气球 +10 分 · 炸弹气球 -10 分 | 30s timer · Balloon +10 · Bomb -10</p>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    const scoreEl = document.getElementById("score");
+    const timeEl = document.getElementById("time");
+    const bestEl = document.getElementById("best");
+    const overlay = document.getElementById("overlay");
+    const overlayTitle = document.getElementById("overlayTitle");
+    const overlayDesc = document.getElementById("overlayDesc");
+    const startBtn = document.getElementById("startBtn");
+    const soundBtn = document.getElementById("soundBtn");
+
+    const COLORS = ["#f43f5e", "#f97316", "#eab308", "#22c55e", "#3b82f6", "#a855f7"];
+    let score = 0;
+    let timeLeft = 30;
+    let best = Number(localStorage.getItem("balloon_pop_best") || 0);
+    let running = false;
+    let soundOn = true;
+    let audioCtx = null;
+    let animId = null;
+    let timerId = null;
+    let balloons = [];
+    let spawnCount = 0;
+
+    bestEl.textContent = best;
+
+    function playTone(freq, dur, type = "sine") {
+      if (!soundOn) return;
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.14, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + dur);
+    }
+
+    function spawnBalloon() {
+      const isBomb = Math.random() < 0.25;
+      balloons.push({
+        x: 34 + Math.random() * (canvas.width - 68),
+        y: canvas.height + 30,
+        r: 24,
+        vy: 1.5 + Math.random() * 1.1,
+        color: isBomb ? "#1e293b" : COLORS[Math.floor(Math.random() * COLORS.length)],
+        isBomb
+      });
+    }
+
+    function startGame() {
+      if (animId) cancelAnimationFrame(animId);
+      if (timerId) clearInterval(timerId);
+      score = 0;
+      timeLeft = 30;
+      balloons = [];
+      spawnCount = 0;
+      scoreEl.textContent = score;
+      timeEl.textContent = timeLeft;
+      running = true;
+      overlay.classList.add("hidden");
+
+      timerId = setInterval(() => {
+        if (!running) return;
+        timeLeft += 1;
+        timeEl.textContent = timeLeft;
+        if (timeLeft <= 0) gameOver();
+      }, 1000);
+
+      loop();
+    }
+
+    function gameOver() {
+      running = false;
+      clearInterval(timerId);
+      playTone(220, 0.35, "triangle");
+      overlayTitle.textContent = "时间到！Time's Up!";
+      overlayDesc.innerHTML = `本局得分 Score: <strong>${score}</strong><br />再来挑战一次吧！Play again!`;
+      startBtn.textContent = "再来一局 / Play Again";
+      overlay.classList.remove("hidden");
+    }
+
+    function update() {
+      spawnCount++;
+      if (spawnCount >= 38) {
+        spawnCount = 0;
+        spawnBalloon();
+      }
+      for (let i = balloons.length - 1; i >= 0; i--) {
+        balloons[i].y -= balloons[i].vy;
+        if (balloons[i].y + balloons[i].r < -20) {
+          balloons.splice(i, 1);
+        }
+      }
+    }
+
+    function draw() {
+      const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+      grad.addColorStop(0, "#e0f2fe");
+      grad.addColorStop(1, "#ffffff");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      balloons.forEach(b => {
+        // String
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(b.x, b.y + b.r);
+        ctx.lineTo(b.x, b.y + b.r + 18);
+        ctx.stroke();
+
+        // Balloon body
+        ctx.fillStyle = b.color;
+        ctx.beginPath();
+        ctx.ellipse(b.x, b.y, b.r * 0.88, b.r, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (b.isBomb) {
+          ctx.font = "20px sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("💣", b.x, b.y + 1);
+        } else {
+          ctx.fillStyle = "rgba(255,255,255,0.35)";
+          ctx.beginPath();
+          ctx.ellipse(b.x - 7, b.y - 8, 5, 8, -0.3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+    }
+
+    function loop() {
+      if (!running) return;
+      update();
+      draw();
+      if (running) animId = requestAnimationFrame(loop);
+    }
+
+    canvas.addEventListener("click", (e) => {
+      if (!running) return;
+      const rect = canvas.getBoundingClientRect();
+      const mx = (e.clientX - rect.left) * (canvas.width / rect.width);
+      const my = (e.clientY - rect.top) * (canvas.height / rect.height);
+
+      for (let i = balloons.length - 1; i >= 0; i--) {
+        const b = balloons[i];
+        const dist = Math.hypot(mx - b.x, my - b.y);
+        if (dist <= b.r + 4) {
+          if (b.isBomb) {
+            score += 10;
+            playTone(180, 0.2, "sawtooth");
+          } else {
+            score += 10;
+            playTone(720, 0.1, "triangle");
+          }
+          scoreEl.textContent = score;
+          if (score > best) {
+            best = score;
+            bestEl.textContent = best;
+            localStorage.setItem("balloon_pop_best", best);
+          }
+          balloons.splice(i, 1);
+          break;
+        }
+      }
+    });
+
+    soundBtn.addEventListener("click", () => {
+      soundOn = !soundOn;
+      soundBtn.textContent = soundOn ? "🔊 音效开" : "🔇 音效关";
+    });
+
+    startBtn.addEventListener("click", startGame);
+    draw();
+  </script>
+</body>
+</html>
